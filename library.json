@@ -1,0 +1,63 @@
+[
+  {
+    "id": "comic-m-001",
+    "repoId": "m-001",
+    "title": "Absolute Regression",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-001/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-001/",
+    "infoUrl": "https://darks31d.github.io/m-001/info.json",
+    "chapterCount": 131,
+    "latestChapters": [
+      {
+        "num": "131",
+        "title": "Chapter 131"
+      },
+      {
+        "num": "130",
+        "title": "Chapter 130"
+      },
+      {
+        "num": "129",
+        "title": "Chapter 129"
+      }
+    ]
+  },
+  {
+    "id": "novel-accomplishments-of-the-duke-s-daughter",
+    "repoId": "n-001",
+    "title": "Accomplishments of the Duke's Daughter",
+    "type": "novel",
+    "status": "Ongoing",
+    "genres": [
+      "Novel"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/n-001/accomplishments-of-the-duke-s-daughter/cover.avif",
+    "repoUrl": "https://darks31d.github.io/n-001/accomplishments-of-the-duke-s-daughter/",
+    "infoUrl": "https://darks31d.github.io/n-001/accomplishments-of-the-duke-s-daughter/info.json",
+    "chapterCount": 55,
+    "latestChapters": [
+      {
+        "num": "55",
+        "title": "Volume 8 - Part 55",
+        "file": "chapters/v08-ch055.html"
+      },
+      {
+        "num": "54",
+        "title": "Volume 8 - Part 54",
+        "file": "chapters/v08-ch054.html"
+      },
+      {
+        "num": "53",
+        "title": "Volume 8 - Part 53",
+        "file": "chapters/v08-ch053.html"
+      }
+    ]
+  }
+]
