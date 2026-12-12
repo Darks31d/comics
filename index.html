@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY LIBRARY — Manga, Webtoon, Comics &amp; Novels</title>
+
+  <!-- Google Fonts: Inter (UI) & Merriweather (Novel Reader Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            bgMain: '#121118',
+            bgCard: '#1a1824',
+            bgElevated: '#221f30',
+            borderSubtle: '#2a2738',
+            accent: '#913FE2',
+            accentHover: '#a65bf0',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar for Dark Theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121118;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2738;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #913FE2;
+    }
+
+    /* Smooth transitions */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Sepia mode for Novel Reader */
+    .reader-sepia {
+      background-color: #f4ecd8 !important;
+      color: #3d3222 !important;
+    }
+    .reader-sepia .reader-prose-heading {
+      color: #241c11 !important;
+    }
+    .reader-sepia .reader-divider {
+      border-color: #dfd2b5 !important;
+    }
+  </style>
+</head>
+<body class="bg-bgMain text-gray-100 font-sans antialiased min-h-screen flex flex-col selection:bg-accent selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-bgMain/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-6 shrink-0">
+          <button onclick="setNavView('home')" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-purple-800 flex items-center justify-center shadow-lg shadow-accent/25 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div class="flex flex-col text-left">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">MY <span class="text-accent">LIBRARY</span></span>
+              <span class="text-[10px] font-medium text-gray-400 tracking-wider uppercase mt-0.5 hidden sm:block">GitHub Pages Hub</span>
+            </div>
+          </button>
+
+          <!-- Desktop Nav Links -->
+          <nav class="hidden lg:flex items-center gap-1" id="desktopNav">
+            <button data-nav="home" onclick="setNavView('home')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-white bg-bgCard transition-colors">Home</button>
+            <button data-nav="bookmarks" onclick="setNavView('bookmarks')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-bgCard transition-colors flex items-center gap-1.5">
+              Bookmarks
+              <span id="navBookmarkCount" class="text-[11px] bg-accent/20 text-accentHover px-1.5 py-0.5 rounded-full font-bold">0</span>
+            </button>
+            <button data-nav="comics" onclick="setMode('comics')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-bgCard transition-colors">Comics</button>
+            <button data-nav="novels" onclick="setMode('novels')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-bgCard transition-colors">Novels</button>
+            <button data-nav="genres" onclick="toggleGenreBar()" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-bgCard transition-colors flex items-center gap-1">
+              Genres
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Center/Right Controls: Mode Switcher, Search, Config -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 justify-end max-w-2xl">
+
+          <!-- Content Mode Switcher (All / Comics / Novels) -->
+          <div class="hidden md:flex items-center bg-bgCard border border-borderSubtle rounded-xl p-1 shrink-0" role="group" aria-label="Content Mode">
+            <button onclick="setMode('all')" data-mode="all" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-accent text-white shadow">All</button>
+            <button onclick="setMode('comics')" data-mode="comics" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white">Comics</button>
+            <button onclick="setMode('novels')" data-mode="novels" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white">Novels</button>
+          </div>
+
+          <!-- Live Search Bar -->
+          <div class="relative flex-1 max-w-xs">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search title or genre..."
+              oninput="handleSearch(this.value)"
+              class="w-full bg-bgCard border border-borderSubtle focus:border-accent focus:ring-1 focus:ring-accent rounded-xl pl-9 pr-8 py-2 text-sm text-gray-100 placeholder-gray-500 outline-none transition-all"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Config / Add Repo Button -->
+          <button onclick="openConfigModal()" class="shrink-0 flex items-center gap-1.5 bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-xl shadow-lg shadow-accent/20 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span class="hidden sm:inline">Config / Add Repo</span>
+            <span class="sm:hidden">Repo</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-bgCard border border-borderSubtle text-gray-300 hover:text-white" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-borderSubtle space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setNavView('home'); toggleMobileMenu();" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-bgCard text-white">Home</button>
+          <button onclick="setNavView('bookmarks'); toggleMobileMenu();" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-bgCard text-gray-300">Bookmarks</button>
+          <button onclick="toggleGenreBar(); toggleMobileMenu();" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-bgCard text-gray-300">Genres</button>
+        </div>
+        <div class="flex items-center bg-bgCard border border-borderSubtle rounded-xl p-1 w-fit">
+          <button onclick="setMode('all')" data-mode="all" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold bg-accent text-white">All</button>
+          <button onclick="setMode('comics')" data-mode="comics" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold text-gray-400">Comics</button>
+          <button onclick="setMode('novels')" data-mode="novels" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold text-gray-400">Novels</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Genre Filter Bar -->
+    <div id="genreBar" class="hidden bg-bgCard/95 border-t border-borderSubtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-400 mr-1">Filter Genre:</span>
+        <div id="genrePills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- ACTIVE FILTER / BOOKMARKS BANNER (Dynamic)                            -->
+  <!-- ===================================================================== -->
+  <div id="activeFilterBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="bg-bgCard border border-accent/40 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-sm">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        <span id="activeFilterText" class="text-gray-200 font-medium"></span>
+      </div>
+      <button onclick="resetAllFilters()" class="text-xs font-semibold text-accentHover hover:underline">Reset Filters</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA (2-Column Desktop: ~72% Main Feed, ~28% Sidebar)    -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- LEFT COLUMN (~72% Main Feed) -->
+      <div class="w-full lg:w-[72%] space-y-8">
+
+        <!-- 1. FEATURED / TRENDING HERO SLIDER -->
+        <section id="heroSection" aria-label="Featured Series">
+          <div class="relative rounded-2xl overflow-hidden bg-bgCard border border-borderSubtle shadow-2xl">
+            <div id="heroSliderTrack" class="relative min-h-[320px] sm:min-h-[340px]">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Prev / Next Slider Controls -->
+            <button onclick="prevSlide()" aria-label="Previous Slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-bgMain/75 hover:bg-accent text-white border border-borderSubtle flex items-center justify-center backdrop-blur-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button onclick="nextSlide()" aria-label="Next Slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-bgMain/75 hover:bg-accent text-white border border-borderSubtle flex items-center justify-center backdrop-blur-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <!-- Indicator Dots -->
+            <div id="heroDots" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+          </div>
+        </section>
+
+        <!-- 2. POPULAR TODAY SECTION (5-Column Responsive Grid) -->
+        <section aria-label="Popular Today">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 rounded-full bg-accent"></span>
+              <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Popular Today</h2>
+            </div>
+            <span id="popularCountLabel" class="text-xs font-medium text-gray-400"></span>
+          </div>
+
+          <div id="popularTodayGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+
+        <!-- 3. LATEST UPDATES SECTION (2-Column Grid of Series Cards) -->
+        <section aria-label="Latest Updates">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 rounded-full bg-accent"></span>
+              <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Latest Updates</h2>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-400">
+              <span class="hidden sm:inline">Click any chapter to read</span>
+            </div>
+          </div>
+
+          <div id="latestUpdatesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="hidden bg-bgCard border border-borderSubtle rounded-2xl p-10 text-center">
+            <div class="w-12 h-12 rounded-full bg-bgElevated mx-auto flex items-center justify-center text-gray-400 mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">No titles found</h3>
+            <p class="text-sm text-gray-400 mb-4">Try adjusting your search query, content mode, or genre filter.</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-semibold transition-colors">Show All Titles</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT SIDEBAR (~28% Popular Rankings) -->
+      <aside class="w-full lg:w-[28%] space-y-6 lg:sticky lg:top-20">
+        <div class="bg-bgCard border border-borderSubtle rounded-2xl overflow-hidden shadow-xl">
+          <!-- Sidebar Header -->
+          <div class="px-4 pt-4 pb-3 border-b border-borderSubtle">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Popular
+              </h2>
+              <span class="text-[11px] text-gray-400 font-medium">Top 6</span>
+            </div>
+
+            <!-- Tabs: Weekly / Monthly / All -->
+            <div class="grid grid-cols-3 bg-bgMain p-1 rounded-xl border border-borderSubtle">
+              <button onclick="setRankingTab('weekly')" data-rank-tab="weekly" class="rank-tab py-1.5 rounded-lg text-xs font-semibold bg-accent text-white transition-all">Weekly</button>
+              <button onclick="setRankingTab('monthly')" data-rank-tab="monthly" class="rank-tab py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">Monthly</button>
+              <button onclick="setRankingTab('all')" data-rank-tab="all" class="rank-tab py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">All</button>
+            </div>
+          </div>
+
+          <!-- Ranked List -->
+          <div id="rankingList" class="divide-y divide-borderSubtle/70">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Quick GitHub Pages Architecture Info Card -->
+        <div class="bg-bgCard border border-borderSubtle rounded-2xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">1 Comic Per Repo Ready</h3>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Host this hub on <code class="text-accentHover bg-bgMain px-1.5 py-0.5 rounded">username.github.io</code> and link each series to its own dedicated GitHub Pages repository.
+          </p>
+          <button onclick="openConfigModal()" class="w-full py-2 rounded-xl bg-bgElevated hover:bg-borderSubtle text-xs font-semibold text-gray-200 border border-borderSubtle transition-colors">
+            View Repo Setup Guide
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-borderSubtle bg-bgCard/50 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-white">MY <span class="text-accent">LIBRARY</span></span>
+        <span>•</span>
+        <span>Static GitHub Pages Reader Hub</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openConfigModal()" class="hover:text-accentHover transition-colors">Configure Repos</button>
+        <button onclick="setNavView('bookmarks')" class="hover:text-accentHover transition-colors">My Bookmarks</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BUILT-IN PREVIEW READER MODAL (Comics/Webtoons + Novels)              -->
+  <!-- ===================================================================== -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-bgMain/95 backdrop-blur-md flex flex-col">
+    <!-- Reader Top Bar -->
+    <div class="bg-bgCard border-b border-borderSubtle px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="closeReaderModal()" class="p-2 rounded-xl bg-bgElevated hover:bg-borderSubtle text-gray-300 hover:text-white transition-colors" aria-label="Close Reader">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h3 id="readerTitle" class="text-sm sm:text-base font-bold text-white truncate">Series Title</h3>
+            <span id="readerTypeBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-accent/20 text-accentHover shrink-0">MANHWA</span>
+          </div>
+          <p id="readerRepoUrlText" class="text-[11px] text-gray-400 truncate"></p>
+        </div>
+      </div>
+
+      <!-- Reader Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Novel-only Controls -->
+        <div id="novelControls" class="hidden flex items-center gap-1.5 bg-bgMain border border-borderSubtle rounded-xl p-1">
+          <button onclick="adjustNovelFont(-2)" class="px-2 py-1 rounded-lg text-xs font-bold text-gray-300 hover:bg-bgCard hover:text-white" title="Decrease Font Size">A-</button>
+          <button onclick="adjustNovelFont(2)" class="px-2 py-1 rounded-lg text-xs font-bold text-gray-300 hover:bg-bgCard hover:text-white" title="Increase Font Size">A+</button>
+          <button onclick="toggleNovelFontFamily()" id="novelFontBtn" class="px-2 py-1 rounded-lg text-xs font-medium text-gray-300 hover:bg-bgCard hover:text-white">Serif</button>
+          <button onclick="toggleNovelTheme()" id="novelThemeBtn" class="px-2 py-1 rounded-lg text-xs font-medium text-amber-300 hover:bg-bgCard">Sepia</button>
+        </div>
+
+        <!-- Chapter Selector Dropdown -->
+        <select id="readerChapterSelect" onchange="changeReaderChapter(this.value)" class="bg-bgMain border border-borderSubtle text-gray-100 text-xs sm:text-sm rounded-xl px-3 py-2 outline-none focus:border-accent">
+        </select>
+
+        <!-- External GitHub Repo Link -->
+        <a id="readerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs font-semibold transition-colors">
+          <span>Open Repo</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- GitHub Pages Repo Info Strip -->
+    <div class="bg-bgElevated/80 border-b border-borderSubtle px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-gray-300">
+        <span class="px-1.5 py-0.5 rounded bg-accent/20 text-accentHover font-semibold">Preview Mode</span>
+        <span>Target GitHub Pages Repo: <code id="readerRepoCode" class="text-white font-mono"></code></span>
+      </div>
+      <label class="flex items-center gap-2 cursor-pointer text-gray-300 select-none">
+        <input id="directRepoToggle" type="checkbox" onchange="toggleDirectRepoMode(this.checked)" class="rounded accent-purple-500 w-3.5 h-3.5" />
+        <span>Open external repo URLs directly when clicking chapters</span>
+      </label>
+    </div>
+
+    <!-- Reader Scrollable Viewport -->
+    <div id="readerViewport" class="flex-1 overflow-y-auto px-4 py-6 transition-colors">
+      <div id="readerContent" class="max-w-3xl mx-auto">
+        <!-- Rendered via JS (Comic Long-Strip OR Novel Typography) -->
+      </div>
+
+      <!-- Bottom Chapter Navigation -->
+      <div class="max-w-3xl mx-auto mt-8 pt-6 border-t border-borderSubtle flex items-center justify-between gap-4">
+        <button id="prevChapterBtn" onclick="stepReaderChapter(1)" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bgCard hover:bg-bgElevated border border-borderSubtle text-sm font-semibold text-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Prev Chapter
+        </button>
+        <button onclick="closeReaderModal()" class="px-4 py-2.5 rounded-xl bg-bgCard hover:bg-bgElevated border border-borderSubtle text-sm font-medium text-gray-400 hover:text-white transition-colors">
+          Back to Library
+        </button>
+        <button id="nextChapterBtn" onclick="stepReaderChapter(-1)" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-sm font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+          Next Chapter
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIG / ADD REPO MODAL                                               -->
+  <!-- ===================================================================== -->
+  <div id="configModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-borderSubtle rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderSubtle flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-accent/20 text-accentHover flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">GitHub Pages — 1 Comic Per Repo Setup</h3>
+            <p class="text-xs text-gray-400">Edit <code class="text-accentHover">LIBRARY_DATA</code> in <code class="text-gray-300">index.html</code> to add new series.</p>
+          </div>
+        </div>
+        <button onclick="closeConfigModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-bgElevated">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-gray-300">
+        <p class="leading-relaxed">
+          This library is built for a clean <strong>1 comic per repository</strong> architecture on GitHub Pages. Host this file in your main hub repo (e.g., <code class="text-accentHover bg-bgMain px-1.5 py-0.5 rounded">username.github.io</code>), and host each comic or novel in its own repository (e.g., <code class="text-accentHover bg-bgMain px-1.5 py-0.5 rounded">https://username.github.io/solo-monarch/</code>).
+        </p>
+
+        <div class="bg-bgMain border border-borderSubtle rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Sample Entry for LIBRARY_DATA</span>
+            <button onclick="copyConfigSnippet()" id="copySnippetBtn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-accent hover:bg-accentHover text-white transition-colors">
+              Copy Snippet
+            </button>
+          </div>
+          <pre id="configSnippet" class="text-xs font-mono text-purple-200 overflow-x-auto leading-relaxed">{
+  id: "my-new-comic",
+  title: "Chronicles of the Void",
+  type: "MANHWA", // "MANHWA" | "WEBTOON" | "MANGA" | "NOVEL"
+  status: "Ongoing", // "Ongoing" | "Completed"
+  rating: 9.7,
+  genres: ["Action", "Fantasy", "Adventure"],
+  cover: { from: "#4c1d95", to: "#1e1b4b", accent: "#a855f7", glyph: "⚔️" },
+  repoUrl: "https://yourusername.github.io/chronicles-of-the-void/",
+  synopsis: "A lone swordsman awakens in a shattered realm...",
+  chapters: [
+    { number: 12, title: "The Shattered Gate", time: "2 hours ago", isNew: true },
+    { number: 11, title: "Echoes of Steel", time: "2 days ago", isNew: false },
+    { number: 10, title: "First Awakening", time: "5 days ago", isNew: false }
+  ]
+}</pre>
+        </div>
+
+        <div class="bg-bgElevated/60 border border-borderSubtle rounded-xl p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold text-white">Direct External Repo Mode</p>
+            <p class="text-[11px] text-gray-400">When enabled, clicking chapters opens <code class="text-gray-200">repoUrl</code> in a new tab instead of the built-in preview reader.</p>
+          </div>
+          <input id="modalDirectRepoToggle" type="checkbox" onchange="toggleDirectRepoMode(this.checked)" class="w-4 h-4 accent-purple-500 cursor-pointer shrink-0" />
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-borderSubtle flex justify-end">
+        <button onclick="closeConfigModal()" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-semibold transition-colors">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-bgElevated border border-accent/50 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-accent"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =======================================================================
+     * EASY GITHUB PAGES CONFIGURATION: LIBRARY_DATA
+     * -----------------------------------------------------------------------
+     * Add, edit, or remove your Manga, Webtoons, Comics, and Novels below.
+     * Each entry points to its own GitHub Pages repository (`repoUrl`).
+     * `cover` uses rich CSS/SVG gradients so there are zero broken images.
+     * ======================================================================= */
+    const LIBRARY_DATA = [
+      {
+        id: "shadow-sovereign-ascension",
+        title: "Shadow Sovereign: Ascension",
+        type: "MANHWA",
+        status: "Ongoing",
+        rating: 9.9,
+        featured: true,
+        ranks: { weekly: 1, monthly: 1, all: 1 },
+        genres: ["Action", "Fantasy", "System", "Adventure"],
+        cover: { from: "#3b0764", to: "#0f172a", accent: "#a855f7", glyph: "👑" },
+        repoUrl: "https://yourusername.github.io/shadow-sovereign-ascension/",
+        synopsis: "Betrayed at the summit of the Abyssal Tower, E-rank hunter Jin awakens ten years in the past with the forbidden Sovereign System. Now he will rewrite fate—one dungeon at a time.",
+        chapters: [
+          { number: 142, title: "Throne of the Eclipse", time: "2 hours ago", isNew: true },
+          { number: 141, title: "The Crimson Vanguard", time: "3 days ago", isNew: false },
+          { number: 140, title: "Whispers in the Rift", time: "6 days ago", isNew: false }
+        ]
+      },
+      {
+        id: "astral-blade-chronicles",
+        title: "Astral Blade Chronicles",
+        type: "WEBTOON",
+        status: "Ongoing",
+        rating: 9.7,
+        featured: true,
+        ranks: { weekly: 2, monthly: 3, all: 2 },
+        genres: ["Action", "Martial Arts", "Sci-Fi"],
+        cover: { from: "#1e1b4b", to: "#0c4a6e", accent: "#38bdf8", glyph: "⚔️" },
+        repoUrl: "https://yourusername.github.io/astral-blade-chronicles/",
+        synopsis: "In a neon-lit empire where swordsmanship merges with starlight circuits, a banished disciple discovers an ancient blade capable of slicing through dimensions.",
+        chapters: [
+          { number: 98, title: "Starfall Slash", time: "4 hours ago", isNew: true },
+          { number: 97, title: "Citadel of Glass", time: "2 days ago", isNew: false },
+          { number: 96, title: "The Seventh Stance", time: "5 days ago", isNew: false }
+        ]
+      },
+      {
+        id: "omniscient-alchemist-ledger",
+        title: "The Omniscient Alchemist's Ledger",
+        type: "NOVEL",
+        status: "Ongoing",
+        rating: 9.8,
+        featured: true,
+        ranks: { weekly: 3, monthly: 2, all: 4 },
+        genres: ["Fantasy", "Mystery", "Drama"],
+        cover: { from: "#451a03", to: "#1c1917", accent: "#f59e0b", glyph: "📜" },
+        repoUrl: "https://yourusername.github.io/omniscient-alchemist-ledger/",
+        synopsis: "An archivist inherits a sentient leather-bound ledger that records the true names of every elixir, curse, and forgotten god across the seven continents.",
+        chapters: [
+          { number: 215, title: "Chapter 215: Ashes of the Golden Crucible", time: "5 hours ago", isNew: true },
+          { number: 214, title: "Chapter 214: The Clockwork Apothecary", time: "1 day ago", isNew: true },
+          { number: 213, title: "Chapter 213: Ink & Mercury", time: "4 days ago", isNew: false }
+        ]
+      },
+      {
+        id: "crimson-necromancer-return",
+        title: "Return of the Crimson Necromancer",
+        type: "MANHWA",
+        status: "Ongoing",
+        rating: 9.6,
+        featured: false,
+        ranks: { weekly: 4, monthly: 4, all: 3 },
+        genres: ["Action", "Dark Fantasy", "System"],
+        cover: { from: "#7f1d1d", to: "#18181b", accent: "#f43f5e", glyph: "💀" },
+        repoUrl: "https://yourusername.github.io/crimson-necromancer-return/",
+        synopsis: "Sealed away by the Five Saints for a millennium, the Crimson Necromancer returns to a world that forgot the true terror of the undead legions.",
+        chapters: [
+          { number: 76, title: "Legion of Bone", time: "7 hours ago", isNew: true },
+          { number: 75, title: "Cathedral of Ash", time: "3 days ago", isNew: false },
+          { number: 74, title: "Blood Moon Pact", time: "1 week ago", isNew: false }
+        ]
+      },
+      {
+        id: "velvet-horizon-online",
+        title: "Velvet Horizon: Zero Guild",
+        type: "WEBTOON",
+        status: "Completed",
+        rating: 9.4,
+        featured: false,
+        ranks: { weekly: 5, monthly: 6, all: 5 },
+        genres: ["Adventure", "Sci-Fi", "Action"],
+        cover: { from: "#064e3b", to: "#0f172a", accent: "#10b981", glyph: "🌌" },
+        repoUrl: "https://yourusername.github.io/velvet-horizon-online/",
+        synopsis: "When the world's largest VRMMO locks its final raid behind an impossible boss, a guild of outcasts and crafters steps forward to clear the floor.",
+        chapters: [
+          { number: 120, title: "Epilogue: New Dawn", time: "1 day ago", isNew: true },
+          { number: 119, title: "The Final Raid Boss", time: "5 days ago", isNew: false },
+          { number: 118, title: "Zero Hour", time: "1 week ago", isNew: false }
+        ]
+      },
+      {
+        id: "empress-of-the-silver-tower",
+        title: "Empress of the Silver Tower",
+        type: "NOVEL",
+        status: "Ongoing",
+        rating: 9.5,
+        featured: false,
+        ranks: { weekly: 6, monthly: 5, all: 6 },
+        genres: ["Fantasy", "Romance", "Drama"],
+        cover: { from: "#4a044e", to: "#1e1b4b", accent: "#e879f9", glyph: "❄️" },
+        repoUrl: "https://yourusername.github.io/empress-of-the-silver-tower/",
+        synopsis: "Exiled to the frozen northern spire, Duchess Selene masters forbidden frost magic and builds an empire that rivals the imperial throne.",
+        chapters: [
+          { number: 164, title: "Chapter 164: Crown of Winter", time: "9 hours ago", isNew: true },
+          { number: 163, title: "Chapter 163: Envoy from the South", time: "2 days ago", isNew: false },
+          { number: 162, title: "Chapter 162: The Silver Oath", time: "5 days ago", isNew: false }
+        ]
+      },
+      {
+        id: "iron-fist-murim",
+        title: "Iron Fist of the Forgotten Murim",
+        type: "MANHWA",
+        status: "Ongoing",
+        rating: 9.3,
+        featured: false,
+        ranks: { weekly: 7, monthly: 7, all: 7 },
+        genres: ["Martial Arts", "Action", "Adventure"],
+        cover: { from: "#7c2d12", to: "#1c1917", accent: "#fb923c", glyph: "🔥" },
+        repoUrl: "https://yourusername.github.io/iron-fist-murim/",
+        synopsis: "A humble blacksmith's apprentice uncovers the lost manuals of the Heavenly Iron Sect and shakes the orthodox factions to their core.",
+        chapters: [
+          { number: 54, title: "Breaking the Mountain", time: "12 hours ago", isNew: true },
+          { number: 53, title: "Duel at Jade Peak", time: "4 days ago", isNew: false },
+          { number: 52, title: "The Hidden Furnace", time: "1 week ago", isNew: false }
+        ]
+      },
+      {
+        id: "clockwork-detective-noir",
+        title: "Clockwork Detective of New Eden",
+        type: "NOVEL",
+        status: "Completed",
+        rating: 9.2,
+        featured: false,
+        ranks: { weekly: 8, monthly: 8, all: 8 },
+        genres: ["Mystery", "Sci-Fi", "Drama"],
+        cover: { from: "#1e293b", to: "#09090b", accent: "#94a3b8", glyph: "🕰️" },
+        repoUrl: "https://yourusername.github.io/clockwork-detective-noir/",
+        synopsis: "In a rain-drenched steampunk metropolis, an automaton detective investigates a string of impossible memory heists.",
+        chapters: [
+          { number: 88, title: "Chapter 88: The Last Pendulum", time: "2 days ago", isNew: false },
+          { number: 87, title: "Chapter 87: Brass & Rain", time: "6 days ago", isNew: false },
+          { number: 86, title: "Chapter 86: Midnight Archive", time: "2 weeks ago", isNew: false }
+        ]
+      }
+    ];
+
+    /* =======================================================================
+     * APPLICATION STATE
+     * ======================================================================= */
+    let state = {
+      view: 'home',          // 'home' | 'bookmarks'
+      mode: 'all',           // 'all' | 'comics' | 'novels'
+      search: '',
+      genre: null,
+      rankingTab: 'weekly',  // 'weekly' | 'monthly' | 'all'
+      heroIndex: 0,
+      bookmarks: JSON.parse(localStorage.getItem('myLibrary_bookmarks') || '[]'),
+      directRepoMode: localStorage.getItem('myLibrary_directRepo') === 'true',
+      reader: {
+        seriesId: null,
+        chapterIndex: 0,
+        novelFontSize: 18,
+        novelSerif: true,
+        novelSepia: false
+      }
+    };
+
+    let heroTimer = null;
+
+    /* =======================================================================
+     * HELPER FUNCTIONS
+     * ======================================================================= */
+    function isComicType(type) {
+      return type !== 'NOVEL';
+    }
+
+    function getFilteredLibrary() {
+      return LIBRARY_DATA.filter(item => {
+        if (state.view === 'bookmarks' && !state.bookmarks.includes(item.id)) return false;
+        if (state.mode === 'comics' && !isComicType(item.type)) return false;
+        if (state.mode === 'novels' && isComicType(item.type)) return false;
+        if (state.genre && !item.genres.includes(state.genre)) return false;
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          const matchTitle = item.title.toLowerCase().includes(q);
+          const matchGenre = item.genres.some(g => g.toLowerCase().includes(q));
+          const matchType = item.type.toLowerCase().includes(q);
+          if (!matchTitle && !matchGenre && !matchType) return false;
+        }
+        return true;
+      });
+    }
+
+    function getTypeBadgeClass(type) {
+      switch (type) {
+        case 'MANHWA': return 'bg-purple-600/90 text-white';
+        case 'WEBTOON': return 'bg-sky-600/90 text-white';
+        case 'NOVEL': return 'bg-amber-600/90 text-white';
+        default: return 'bg-rose-600/90 text-white';
+      }
+    }
+
+    /* Stylized SVG/CSS Gradient Cover Generator (Zero Broken Images) */
+    function renderCoverArt(item, sizeClass = "w-full h-full", compact = false) {
+      const { from, to, accent, glyph } = item.cover;
+      return `
+        <div class="${sizeClass} relative overflow-hidden select-none flex flex-col justify-end p-2.5"
+             style="background: linear-gradient(145deg, ${from} 0%, ${to} 100%);">
+          <!-- Decorative geometric aura -->
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-25 blur-xl" style="background: ${accent};"></div>
+          <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(${accent} 1px, transparent 1px); background-size: 14px 14px;"></div>
+          <!-- Center Glyph -->
+          <div class="absolute inset-0 flex items-center justify-center ${compact ? 'text-2xl' : 'text-4xl'} opacity-85 drop-shadow-lg pointer-events-none">
+            ${glyph}
+          </div>
+          <!-- Bottom Title Watermark (only on larger cards) -->
+          ${!compact ? `
+            <div class="relative z-10 bg-gradient-to-t from-black/80 via-black/40 to-transparent -mx-2.5 -mb-2.5 px-2.5 pb-2 pt-6">
+              <p class="text-[10px] font-bold uppercase tracking-widest opacity-80" style="color: ${accent};">${item.type}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    /* =======================================================================
+     * BOOKMARKS (localStorage)
+     * ======================================================================= */
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      const idx = state.bookmarks.indexOf(id);
+      if (idx > -1) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Removed from Bookmarks');
+      } else {
+        state.bookmarks.push(id);
+        showToast('Added to Bookmarks');
+      }
+      localStorage.setItem('myLibrary_bookmarks', JSON.stringify(state.bookmarks));
+      updateBookmarkCount();
+      renderAll();
+    }
+
+    function updateBookmarkCount() {
+      const el = document.getElementById('navBookmarkCount');
+      if (el) el.textContent = state.bookmarks.length;
+    }
+
+    /* =======================================================================
+     * NAVIGATION, MODE, SEARCH & GENRE FILTERS
+     * ======================================================================= */
+    function setNavView(view) {
+      state.view = view;
+      if (view === 'home') {
+        state.genre = null;
+      }
+      updateNavUI();
+      renderAll();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-accent text-white shadow'
+          : 'mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white';
+      });
+      renderAll();
+    }
+
+    function handleSearch(val) {
+      state.search = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      renderAll();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+
+    function toggleGenreBar() {
+      document.getElementById('genreBar').classList.toggle('hidden');
+    }
+
+    function setGenre(genre) {
+      state.genre = state.genre === genre ? null : genre;
+      renderGenrePills();
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.view = 'home';
+      state.mode = 'all';
+      state.genre = null;
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      setMode('all');
+      updateNavUI();
+      renderGenrePills();
+      renderAll();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function updateNavUI() {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isHome = link.dataset.nav === 'home' && state.view === 'home';
+        const isBm = link.dataset.nav === 'bookmarks' && state.view === 'bookmarks';
+        if (isHome || isBm) {
+          link.classList.add('text-white', 'bg-bgCard');
+          link.classList.remove('text-gray-300');
+        } else {
+          link.classList.remove('text-white', 'bg-bgCard');
+          link.classList.add('text-gray-300');
+        }
+      });
+    }
+
+    function renderGenrePills() {
+      const allGenres = [...new Set(LIBRARY_DATA.flatMap(i => i.genres))].sort();
+      const container = document.getElementById('genrePills');
+      container.innerHTML = allGenres.map(g => {
+        const active = state.genre === g;
+        return `
+          <button onclick="setGenre('${g}')" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+            active
+              ? 'bg-accent text-white shadow'
+              : 'bg-bgMain text-gray-300 border border-borderSubtle hover:border-accent hover:text-white'
+          }">${g}</button>
+        `;
+      }).join('');
+    }
+
+    /* =======================================================================
+     * HERO SLIDER
+     * ======================================================================= */
+    function getFeaturedList() {
+      const featured = LIBRARY_DATA.filter(i => i.featured);
+      return featured.length ? featured : LIBRARY_DATA.slice(0, 3);
+    }
+
+    function renderHeroSlider() {
+      const list = getFeaturedList();
+      if (state.heroIndex >= list.length) state.heroIndex = 0;
+      const item = list[state.heroIndex];
+      const isBookmarked = state.bookmarks.includes(item.id);
+
+      const track = document.getElementById('heroSliderTrack');
+      track.innerHTML = `
+        <!-- Blurred Cover Backdrop -->
+        <div class="absolute inset-0 opacity-35 blur-2xl scale-110 pointer-events-none"
+             style="background: linear-gradient(135deg, ${item.cover.from}, ${item.cover.accent}, ${item.cover.to});"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-bgMain/95 via-bgCard/85 to-bgMain/70"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 p-6 sm:p-8 md:px-14 flex flex-col sm:flex-row items-center gap-6">
+          <!-- Cover Poster -->
+          <div onclick="openReader('${item.id}', 0)" class="w-36 sm:w-44 aspect-[3/4] rounded-xl overflow-hidden border border-white/15 shadow-2xl shrink-0 cursor-pointer hover:scale-[1.03] transition-transform">
+            ${renderCoverArt(item)}
+          </div>
+
+          <!-- Info -->
+          <div class="flex-1 text-center sm:text-left space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide ${getTypeBadgeClass(item.type)}">${item.type}</span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${item.status}</span>
+              <span class="flex items-center gap-1 text-xs font-bold text-amber-400 bg-bgMain/60 px-2 py-0.5 rounded-md border border-borderSubtle">
+                ★ ${item.rating}
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">${item.title}</h1>
+
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+              ${item.genres.map(g => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-bgMain/70 text-gray-300 border border-borderSubtle">${g}</span>`).join('')}
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3 max-w-xl">${item.synopsis}</p>
+
+            <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+              <button onclick="openReader('${item.id}', 0)" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-bold shadow-lg shadow-accent/30 flex items-center gap-2 transition-all active:scale-95">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                Read Now
+              </button>
+              <button onclick="toggleBookmark('${item.id}', event)" class="px-4 py-2.5 rounded-xl bg-bgElevated hover:bg-borderSubtle border border-borderSubtle text-sm font-semibold ${isBookmarked ? 'text-accentHover border-accent/50' : 'text-gray-200'} flex items-center gap-1.5 transition-colors">
+                <svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                ${isBookmarked ? 'Bookmarked' : 'Bookmark'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Render indicator dots
+      document.getElementById('heroDots').innerHTML = list.map((_, i) => `
+        <button onclick="goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2 rounded-full transition-all ${
+          i === state.heroIndex ? 'w-6 bg-accent' : 'w-2 bg-gray-500/60 hover:bg-gray-400'
+        }"></button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      const list = getFeaturedList();
+      state.heroIndex = (state.heroIndex + 1) % list.length;
+      renderHeroSlider();
+      resetHeroTimer();
+    }
+
+    function prevSlide() {
+      const list = getFeaturedList();
+      state.heroIndex = (state.heroIndex - 1 + list.length) % list.length;
+      renderHeroSlider();
+      resetHeroTimer();
+    }
+
+    function goToSlide(idx) {
+      state.heroIndex = idx;
+      renderHeroSlider();
+      resetHeroTimer();
+    }
+
+    function resetHeroTimer() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(nextSlide, 6500);
+    }
+
+    /* =======================================================================
+     * POPULAR TODAY & LATEST UPDATES RENDERING
+     * ======================================================================= */
+    function renderLibrarySections() {
+      const filtered = getFilteredLibrary();
+      const popularGrid = document.getElementById('popularTodayGrid');
+      const updatesGrid = document.getElementById('latestUpdatesGrid');
+      const emptyState = document.getElementById('emptyState');
+      const filterBanner = document.getElementById('activeFilterBanner');
+      const filterText = document.getElementById('activeFilterText');
+
+      // Show active filter banner if filtering
+      const activeFilters = [];
+      if (state.view === 'bookmarks') activeFilters.push('Bookmarks');
+      if (state.mode !== 'all') activeFilters.push(`Mode: ${state.mode.toUpperCase()}`);
+      if (state.genre) activeFilters.push(`Genre: ${state.genre}`);
+      if (state.search.trim()) activeFilters.push(`Search: "${state.search.trim()}"`);
+
+      if (activeFilters.length > 0) {
+        filterBanner.classList.remove('hidden');
+        filterText.textContent = `Showing ${filtered.length} result(s) — ${activeFilters.join(' • ')}`;
+      } else {
+        filterBanner.classList.add('hidden');
+      }
+
+      // Popular Today (top 5 of filtered)
+      const popularItems = [...filtered].sort((a, b) => b.rating - a.rating).slice(0, 5);
+      document.getElementById('popularCountLabel').textContent = `${popularItems.length} titles`;
+
+      popularGrid.innerHTML = popularItems.map(item => {
+        const isBm = state.bookmarks.includes(item.id);
+        const latestCh = item.chapters[0];
+        return `
+          <article onclick="openReader('${item.id}', 0)" class="group bg-bgCard border border-borderSubtle hover:border-accent/60 rounded-xl overflow-hidden cursor-pointer transition-all hover:-translate-y-1 shadow-md flex flex-col">
+            <div class="relative aspect-[3/4] overflow-hidden">
+              ${renderCoverArt(item)}
+              <!-- Type Badge -->
+              <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shadow ${getTypeBadgeClass(item.type)}">${item.type}</span>
+              <!-- Rating Badge -->
+              <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-bgMain/85 text-amber-400 backdrop-blur-sm">★ ${item.rating}</span>
+              <!-- Bookmark Button -->
+              <button onclick="toggleBookmark('${item.id}', event)" aria-label="Bookmark" class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-bgMain/80 hover:bg-accent text-white flex items-center justify-center backdrop-blur-sm transition-colors ${isBm ? 'text-accentHover' : 'text-gray-300'}">
+                <svg class="w-3.5 h-3.5" fill="${isBm ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between gap-1.5">
+              <h3 class="text-xs sm:text-sm font-bold text-gray-100 group-hover:text-accentHover line-clamp-2 leading-snug transition-colors">${item.title}</h3>
+              <div class="flex items-center justify-between text-[11px] text-gray-400">
+                <span class="font-semibold text-gray-300">Ch. ${latestCh.number}</span>
+                <span>${latestCh.time}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Latest Updates (2-column grid)
+      if (filtered.length === 0) {
+        updatesGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      updatesGrid.innerHTML = filtered.map(item => {
+        const isBm = state.bookmarks.includes(item.id);
+        return `
+          <article class="bg-bgCard border border-borderSubtle hover:border-borderSubtle/100 rounded-2xl p-3.5 flex gap-3.5 shadow-md transition-all hover:bg-bgElevated/40">
+            <!-- Left Cover Thumbnail -->
+            <div onclick="openReader('${item.id}', 0)" class="w-24 sm:w-28 aspect-[3/4] rounded-xl overflow-hidden shrink-0 cursor-pointer relative border border-white/10 group">
+              ${renderCoverArt(item, 'w-full h-full', true)}
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${getTypeBadgeClass(item.type)}">${item.type}</span>
+            </div>
+
+            <!-- Right Details & 3 Recent Chapters -->
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 onclick="openReader('${item.id}', 0)" class="text-sm sm:text-base font-bold text-white hover:text-accentHover cursor-pointer line-clamp-1 transition-colors">${item.title}</h3>
+                  <button onclick="toggleBookmark('${item.id}', event)" aria-label="Bookmark" class="shrink-0 text-gray-400 hover:text-accentHover transition-colors ${isBm ? 'text-accentHover' : ''}">
+                    <svg class="w-4 h-4" fill="${isBm ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2 mt-1 mb-2.5">
+                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-bgMain text-gray-300 border border-borderSubtle">${item.status}</span>
+                  <span class="text-[11px] font-bold text-amber-400">★ ${item.rating}</span>
+                </div>
+              </div>
+
+              <!-- 3 Most Recent Clickable Chapter Pills -->
+              <div class="space-y-1.5">
+                ${item.chapters.slice(0, 3).map((ch, idx) => `
+                  <button onclick="handleChapterClick('${item.id}', ${idx})" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-bgMain hover:bg-accent/20 border border-borderSubtle hover:border-accent/50 text-left transition-all group">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                      <span class="text-xs font-semibold text-gray-200 group-hover:text-white truncate">Chapter ${ch.number}</span>
+                      ${ch.isNew ? `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-accent text-white shrink-0">NEW</span>` : ''}
+                    </div>
+                    <span class="text-[10px] text-gray-500 group-hover:text-gray-300 shrink-0">${ch.time}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =======================================================================
+     * RIGHT SIDEBAR: POPULAR RANKINGS (Weekly / Monthly / All)
+     * ======================================================================= */
+    function setRankingTab(tab) {
+      state.rankingTab = tab;
+      document.querySelectorAll('.rank-tab').forEach(btn => {
+        const active = btn.dataset.rankTab === tab;
+        btn.className = active
+          ? 'rank-tab py-1.5 rounded-lg text-xs font-semibold bg-accent text-white transition-all'
+          : 'rank-tab py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all';
+      });
+      renderRankings();
+    }
+
+    function renderRankings() {
+      const tab = state.rankingTab;
+      const ranked = [...LIBRARY_DATA]
+        .sort((a, b) => (a.ranks[tab] || 99) - (b.ranks[tab] || 99))
+        .slice(0, 6);
+
+      const rankColors = [
+        'bg-amber-500/20 text-amber-400 border-amber-500/40',
+        'bg-slate-400/20 text-slate-200 border-slate-400/40',
+        'bg-orange-500/20 text-orange-300 border-orange-500/40',
+      ];
+
+      document.getElementById('rankingList').innerHTML = ranked.map((item, i) => {
+        const badgeStyle = rankColors[i] || 'bg-bgMain text-gray-400 border-borderSubtle';
+        return `
+          <div onclick="openReader('${item.id}', 0)" class="p-3 flex items-center gap-3 hover:bg-bgElevated/50 cursor-pointer transition-colors group">
+            <!-- Rank Number -->
+            <div class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeStyle}">
+              ${i + 1}
+            </div>
+            <!-- Small Cover -->
+            <div class="w-11 h-14 rounded-lg overflow-hidden shrink-0 border border-white/10">
+              ${renderCoverArt(item, 'w-full h-full', true)}
+            </div>
+            <!-- Info -->
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs sm:text-sm font-bold text-gray-100 group-hover:text-accentHover truncate transition-colors">${item.title}</h4>
+              <p class="text-[11px] text-gray-400 truncate mt-0.5">${item.genres.slice(0, 3).join(', ')}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-[11px] font-bold text-amber-400">★ ${item.rating}</span>
+                <span class="text-[10px] text-gray-500 uppercase">${item.type}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =======================================================================
+     * CHAPTER CLICK & BUILT-IN PREVIEW READER MODAL
+     * ======================================================================= */
+    function handleChapterClick(seriesId, chapterIdx) {
+      const item = LIBRARY_DATA.find(i => i.id === seriesId);
+      if (!item) return;
+
+      if (state.directRepoMode) {
+        const ch = item.chapters[chapterIdx];
+        const targetUrl = `${item.repoUrl}?ch=${ch.number}`;
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      openReader(seriesId, chapterIdx);
+    }
+
+    function openReader(seriesId, chapterIdx = 0) {
+      const item = LIBRARY_DATA.find(i => i.id === seriesId);
+      if (!item) return;
+
+      state.reader.seriesId = seriesId;
+      state.reader.chapterIndex = chapterIdx;
+
+      document.getElementById('readerTitle').textContent = item.title;
+      const typeBadge = document.getElementById('readerTypeBadge');
+      typeBadge.textContent = item.type;
+      typeBadge.className = `text-[10px] font-bold uppercase px-2 py-0.5 rounded shrink-0 ${getTypeBadgeClass(item.type)}`;
+
+      document.getElementById('readerRepoUrlText').textContent = item.repoUrl;
+      document.getElementById('readerRepoCode').textContent = item.repoUrl;
+      document.getElementById('readerExternalLink').href = item.repoUrl;
+      document.getElementById('directRepoToggle').checked = state.directRepoMode;
+
+      // Populate Chapter Dropdown
+      const select = document.getElementById('readerChapterSelect');
+      select.innerHTML = item.chapters.map((ch, i) => `
+        <option value="${i}" ${i === chapterIdx ? 'selected' : ''}>Chapter ${ch.number}${ch.title ? ' — ' + ch.title : ''}</option>
+      `).join('');
+
+      // Show/Hide Novel Controls
+      const isNovel = item.type === 'NOVEL';
+      document.getElementById('novelControls').classList.toggle('hidden', !isNovel);
+
+      renderReaderContent();
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReaderModal() {
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function changeReaderChapter(idx) {
+      state.reader.chapterIndex = parseInt(idx, 10);
+      renderReaderContent();
+      document.getElementById('readerViewport').scrollTop = 0;
+    }
+
+    function stepReaderChapter(delta) {
+      const item = LIBRARY_DATA.find(i => i.id === state.reader.seriesId);
+      if (!item) return;
+      const nextIdx = state.reader.chapterIndex + delta;
+      if (nextIdx >= 0 && nextIdx < item.chapters.length) {
+        state.reader.chapterIndex = nextIdx;
+        document.getElementById('readerChapterSelect').value = nextIdx;
+        renderReaderContent();
+        document.getElementById('readerViewport').scrollTop = 0;
+      }
+    }
+
+    function renderReaderContent() {
+      const item = LIBRARY_DATA.find(i => i.id === state.reader.seriesId);
+      if (!item) return;
+      const ch = item.chapters[state.reader.chapterIndex];
+      const viewport = document.getElementById('readerViewport');
+      const container = document.getElementById('readerContent');
+
+      // Update Prev/Next Buttons (chapters are sorted newest first: index 0 is newest)
+      document.getElementById('nextChapterBtn').disabled = state.reader.chapterIndex === 0;
+      document.getElementById('prevChapterBtn').disabled = state.reader.chapterIndex === item.chapters.length - 1;
+
+      if (item.type === 'NOVEL') {
+        // NOVEL READER VIEW
+        viewport.classList.toggle('reader-sepia', state.reader.novelSepia);
+        const fontClass = state.reader.novelSerif ? 'font-serif' : 'font-sans';
+        container.innerHTML = `
+          <article class="${fontClass} max-w-2xl mx-auto py-4 space-y-6" style="font-size: ${state.reader.novelFontSize}px; line-height: 1.85;">
+            <header class="text-center pb-6 border-b border-borderSubtle reader-divider">
+              <p class="text-xs font-sans font-bold uppercase tracking-widest text-accent mb-2">${item.title}</p>
+              <h1 class="text-2xl sm:text-3xl font-bold text-white reader-prose-heading">${ch.title || 'Chapter ' + ch.number}</h1>
+              <p class="text-xs font-sans text-gray-400 mt-2">Published ${ch.time} • Built-in Novel Preview</p>
+            </header>
+            <p>
+              The lanterns along the obsidian corridor flickered as the wind carried the faint scent of ozone and parchment. Even after all these years, the weight of the seal resting in his palm felt heavier than any crown.
+            </p>
+            <p>
+              "You shouldn't have opened the ledger," a quiet voice echoed from the alcove. "Every page turned demands a price—and tonight, the ink is still wet."
+            </p>
+            <p>
+              He did not look back. Beyond the arched windows, the spires of the capital gleamed beneath a crescent moon. Whatever waited at the end of Chapter ${ch.number}, he had already crossed the point of no return.
+            </p>
+            <p class="italic opacity-80 text-sm font-sans pt-4 border-t border-borderSubtle reader-divider">
+              [End of preview excerpt — Link this series to <code class="text-accentHover">${item.repoUrl}</code> to host full chapters on GitHub Pages.]
+            </p>
+          </article>
+        `;
+      } else {
+        // COMIC / WEBTOON LONG-STRIP VIEW
+        viewport.classList.remove('reader-sepia');
+        const panels = [
+          { scene: "PANEL 01 — ESTABLISHING SHOT", caption: `Chapter ${ch.number}: ${ch.title}`, sfx: "WHOOOSH...", dialogue: "The gate is finally opening..." },
+          { scene: "PANEL 02 — ACTION CLOSE-UP", caption: "A surge of purple aura shatters the silence.", sfx: "KRAAAK!!", dialogue: "I won't let fate decide this time." },
+          { scene: "PANEL 03 — CLIFFHANGER", caption: "To be continued in the next chapter...", sfx: "THOOM!", dialogue: "System Notification: [Awakening Complete]" }
+        ];
+
+        container.innerHTML = `
+          <div class="space-y-1 max-w-2xl mx-auto">
+            ${panels.map((p, idx) => `
+              <div class="relative rounded-xl overflow-hidden border border-borderSubtle shadow-xl"
+                   style="min-height: 420px; background: linear-gradient(${135 + idx * 30}deg, ${item.cover.from}, #121118 75%, ${item.cover.to});">
+                <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(${item.cover.accent} 1.5px, transparent 1.5px); background-size: 20px 20px;"></div>
+                <div class="relative z-10 p-6 sm:p-8 h-full flex flex-col justify-between min-h-[420px]">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-black/60 text-gray-300 border border-white/10">${p.scene}</span>
+                    <span class="text-xs font-extrabold italic tracking-wider" style="color: ${item.cover.accent};">${p.sfx}</span>
+                  </div>
+
+                  <div class="my-8 text-center">
+                    <div class="text-6xl mb-4 drop-shadow-2xl">${item.cover.glyph}</div>
+                    <div class="inline-block bg-white text-gray-900 font-bold text-sm px-5 py-3 rounded-2xl shadow-xl border-2 border-gray-900 max-w-sm">
+                      "${p.dialogue}"
+                    </div>
+                  </div>
+
+                  <div class="bg-black/70 backdrop-blur-sm border border-white/10 rounded-lg px-4 py-2.5 text-xs text-gray-200 text-center">
+                    ${p.caption}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    /* Novel Reader Controls */
+    function adjustNovelFont(delta) {
+      state.reader.novelFontSize = Math.min(26, Math.max(14, state.reader.novelFontSize + delta));
+      renderReaderContent();
+    }
+
+    function toggleNovelFontFamily() {
+      state.reader.novelSerif = !state.reader.novelSerif;
+      document.getElementById('novelFontBtn').textContent = state.reader.novelSerif ? 'Serif' : 'Sans';
+      renderReaderContent();
+    }
+
+    function toggleNovelTheme() {
+      state.reader.novelSepia = !state.reader.novelSepia;
+      document.getElementById('novelThemeBtn').textContent = state.reader.novelSepia ? 'Dark' : 'Sepia';
+      renderReaderContent();
+    }
+
+    /* =======================================================================
+     * CONFIG / ADD REPO MODAL & DIRECT REPO MODE
+     * ======================================================================= */
+    function openConfigModal() {
+      document.getElementById('modalDirectRepoToggle').checked = state.directRepoMode;
+      document.getElementById('configModal').classList.remove('hidden');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('configModal').classList.add('hidden');
+    }
+
+    function toggleDirectRepoMode(enabled) {
+      state.directRepoMode = enabled;
+      localStorage.setItem('myLibrary_directRepo', String(enabled));
+      document.getElementById('directRepoToggle').checked = enabled;
+      document.getElementById('modalDirectRepoToggle').checked = enabled;
+      showToast(enabled ? 'Direct External Repo Mode enabled' : 'Built-in Preview Reader enabled');
+    }
+
+    function copyConfigSnippet() {
+      const text = document.getElementById('configSnippet').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('LIBRARY_DATA snippet copied to clipboard!');
+      } catch (e) {
+        showToast('Could not copy automatically. Please select and copy.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /* =======================================================================
+     * INITIALIZATION
+     * ======================================================================= */
+    function renderAll() {
+      renderLibrarySections();
+      renderRankings();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBookmarkCount();
+      renderGenrePills();
+      renderHeroSlider();
+      resetHeroTimer();
+      renderAll();
+
+      // Close modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeReaderModal();
+          closeConfigModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
