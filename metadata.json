@@ -1,18 +1,41 @@
 {
   "novel-accomplishments-of-the-duke-s-daughter": {
-    "description": "Reincarnated as the villainess Iris Lana Armelia right as her engagement is publicly broken, she uses modern economic and administrative knowledge to transform her family's fief into a thriving powerhouse.",
-    "status": "Complete",
-    "language": "JP/EN",
+    "title": "Accomplishments of the Duke's Daughter",
+    "description": "Iris, a lover of otome games, dies in a tragic traffic accident one night after work. The next moment, she opens her eyes to a very different situation. She finds herself on her knees in a church, where she quickly realizes that she has become Iris Lana Armelia, the main antagonist of the otome game she played just hours before her death. Now, the final scene at the end of the game is playing out before her eyes: Edward Tom Tasmeria\u2014the second prince of the kingdom and Iris' fianc\u00e9\u2014publically annuls their engagement and condemns Iris over her rude remarks to Yuuri Noir, with whom Edward is in a relationship.\n\nPossessing memories of both her current life as a duke's daughter and her life in Japan, Iris knows what will happen next. After she returns home, her father tries to banish her to a church, where she will live out the rest of her days as a nun. However, Iris refuses to accept her fate, and she convinces her father to make her the acting lord of Armelia. Armed with the knowledge and skills from her previous life, Iris now sets out to bring prosperity to her land and its people.",
+    "status": "Ongoing",
+    "language": "EN",
     "demographic": "Shoujo",
-    "genres": ["Fantasy", "Isekai", "Romance", "Slice of Life"],
-    "tags": ["Villainess", "Kingdom Building", "Economics", "Nobility", "Clever Protagonist"]
+    "genres": [
+      "Fantasy",
+      "Isekai",
+      "Romance",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Villainess",
+      "Kingdom Building",
+      "Economics",
+      "Nobility",
+      "Clever Protagonist"
+    ],
+    "cover": "https://darks31d.github.io/n-001/accomplishments-of-the-duke-s-daughter/cover.avif"
   },
   "comic-m-001": {
+    "title": "Absolute Regression",
     "description": "After losing everything, a martial artist returns to the past with his memories intact to rewrite his fate in the Murim world.",
     "status": "Ongoing",
-    "language": "KR/EN",
     "demographic": "Seinen",
-    "genres": ["Action", "Fantasy", "Wuxia"],
-    "tags": ["Regression", "Murim", "Overpowered Protagonist", "Revenge"]
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Wuxia"
+    ],
+    "tags": [
+      "Regression",
+      "Murim",
+      "Overpowered Protagonist",
+      "Revenge"
+    ],
+    "cover": "./covers/comic-m-001.avif"
   }
 }
