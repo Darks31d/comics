@@ -123,5 +123,162 @@
         "file": "chapters/v01-ch799.html"
       }
     ]
+  },
+  {
+    "id": "comic-m-002",
+    "repoId": "m-002",
+    "title": "A Cave King's Road to Paradise",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-002/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-002/",
+    "infoUrl": "https://darks31d.github.io/m-002/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-003",
+    "repoId": "m-003",
+    "title": "Cheat Mode Farming in Another World",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-003/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-003/",
+    "infoUrl": "https://darks31d.github.io/m-003/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-004",
+    "repoId": "m-004",
+    "title": "Chronicles of an Aristocrat Reborn in Another World",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-004/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-004/",
+    "infoUrl": "https://darks31d.github.io/m-004/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-005",
+    "repoId": "m-005",
+    "title": "Failure Frame - I Became the Strongest and Annihilated Everything With Low-Level Spells",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-005/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-005/",
+    "infoUrl": "https://darks31d.github.io/m-005/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-006",
+    "repoId": "m-006",
+    "title": "From Leveling Up the Hero to Leveling Up a Nation",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-006/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-006/",
+    "infoUrl": "https://darks31d.github.io/m-006/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-007",
+    "repoId": "m-007",
+    "title": "Fushi no Kami - Rebuilding Civilization Starts With a Village",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-007/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-007/",
+    "infoUrl": "https://darks31d.github.io/m-007/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-008",
+    "repoId": "m-008",
+    "title": "I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-008/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-008/",
+    "infoUrl": "https://darks31d.github.io/m-008/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-009",
+    "repoId": "m-009",
+    "title": "Noble Reincarnation",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-009/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-009/",
+    "infoUrl": "https://darks31d.github.io/m-009/info.json",
+    "chapterCount": 0,
+    "latestChapters": []
+  },
+  {
+    "id": "comic-m-010",
+    "repoId": "m-010",
+    "title": "Reborn As The Heavenly Demon",
+    "type": "comic",
+    "status": "Ongoing",
+    "genres": [
+      "Manhwa"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/m-010/cover.avif",
+    "repoUrl": "https://darks31d.github.io/m-010/",
+    "infoUrl": "https://darks31d.github.io/m-010/info.json",
+    "chapterCount": 82,
+    "latestChapters": [
+      {
+        "num": "82",
+        "title": "Chapter 82"
+      },
+      {
+        "num": "81",
+        "title": "Chapter 81"
+      },
+      {
+        "num": "80",
+        "title": "Chapter 80"
+      }
+    ]
   }
 ]
