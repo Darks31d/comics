@@ -59,5 +59,69 @@
         "file": "chapters/v08-ch053.html"
       }
     ]
+  },
+  {
+    "id": "novel-return-of-the-mount-hua-sect",
+    "repoId": "n-001",
+    "title": "Return of the Mount Hua Sect",
+    "type": "novel",
+    "status": "Ongoing",
+    "genres": [
+      "Novel"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/n-001/return-of-the-mount-hua-sect/cover.avif",
+    "repoUrl": "https://darks31d.github.io/n-001/return-of-the-mount-hua-sect/",
+    "infoUrl": "https://darks31d.github.io/n-001/return-of-the-mount-hua-sect/info.json",
+    "chapterCount": 654,
+    "latestChapters": [
+      {
+        "num": "654",
+        "title": "Volume 1 - Part 654",
+        "file": "chapters/v01-ch654.html"
+      },
+      {
+        "num": "653",
+        "title": "Volume 1 - Part 653",
+        "file": "chapters/v01-ch653.html"
+      },
+      {
+        "num": "652",
+        "title": "Volume 1 - Part 652",
+        "file": "chapters/v01-ch652.html"
+      }
+    ]
+  },
+  {
+    "id": "novel-trash-of-the-count-s-family",
+    "repoId": "n-001",
+    "title": "Trash of the Count\u2019s Family",
+    "type": "novel",
+    "status": "Ongoing",
+    "genres": [
+      "Novel"
+    ],
+    "rating": "9.0",
+    "cover": "https://darks31d.github.io/n-001/trash-of-the-count-s-family/cover.avif",
+    "repoUrl": "https://darks31d.github.io/n-001/trash-of-the-count-s-family/",
+    "infoUrl": "https://darks31d.github.io/n-001/trash-of-the-count-s-family/info.json",
+    "chapterCount": 801,
+    "latestChapters": [
+      {
+        "num": "801",
+        "title": "Volume 1 - Part 801",
+        "file": "chapters/v01-ch801.html"
+      },
+      {
+        "num": "800",
+        "title": "Volume 1 - Part 800",
+        "file": "chapters/v01-ch800.html"
+      },
+      {
+        "num": "799",
+        "title": "Volume 1 - Part 799",
+        "file": "chapters/v01-ch799.html"
+      }
+    ]
   }
 ]
