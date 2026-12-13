@@ -37,5 +37,39 @@
       "Revenge"
     ],
     "cover": "./covers/comic-m-001.avif"
+  },
+  "novel-return-of-the-mount-hua-sect": {
+    "title": "Return of the Mount Hua Sect",
+    "description": "The 13th disciple of the Mount Hua Sect, one of the greatest third generation swordsmen, the Plum Blossom Sword Saint: Chung Myung. After defeating the Heavenly Demon and ending his reign of chaos, Chung Myung breathed his last on the summit of the Heavenly Demon Sect\u2019s mountain.\n\nA hundred years passed, and he was revived as a child.\n\nBut\u2026 What was that? Mount Hua Sect has fallen? What kind of bullshit is that!?\n\nWas he supposed to just live his life knowing that?\n\n\u201cFallen? Who said that? That doesn\u2019t matter!\u201d\n\nThe plum blossoms fall? After a cold winter, spring comes and the plum blossoms come into full bloom once again.\n\n\u201cBut before the Mount Hua Sect returns, I need to be there first! Even if it\u2019s in ruins, there has to be something left there\u2014Ugh, those people in there!\u201d\n\nAnd so began the struggle of the Plum Blossom Sword Saint, Chung Myung, to save the fallen Mount Hua Sect.",
+    "status": "Ongoing",
+    "language": "KR",
+    "demographic": "Shounen",
+    "genres": [
+      "Novel"
+    ],
+    "tags": [
+      "Wuxia",
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Cultivation",
+      "Drama",
+      "Slice of Life",
+      "Tragedy",
+      "Business",
+      "Cunning Protagonist",
+      "Harsh Training",
+      "Hiding True Identity",
+      "Loyal Subordinates",
+      "Male Protagonist",
+      "Master-Disciple Relationship",
+      "Murim",
+      "Overpowered Protagonist",
+      "Past Plays a Big Role",
+      "Reincarnation",
+      "Second Chance",
+      "Sect Development"
+    ],
+    "cover": "https://darks31d.github.io/n-001/return-of-the-mount-hua-sect/cover.avif"
   }
 }
