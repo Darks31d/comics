@@ -1,0 +1,18 @@
+{
+  "novel-accomplishments-of-the-duke-s-daughter": {
+    "description": "Reincarnated as the villainess Iris Lana Armelia right as her engagement is publicly broken, she uses modern economic and administrative knowledge to transform her family's fief into a thriving powerhouse.",
+    "status": "Complete",
+    "language": "JP/EN",
+    "demographic": "Shoujo",
+    "genres": ["Fantasy", "Isekai", "Romance", "Slice of Life"],
+    "tags": ["Villainess", "Kingdom Building", "Economics", "Nobility", "Clever Protagonist"]
+  },
+  "comic-m-001": {
+    "description": "After losing everything, a martial artist returns to the past with his memories intact to rewrite his fate in the Murim world.",
+    "status": "Ongoing",
+    "language": "KR/EN",
+    "demographic": "Seinen",
+    "genres": ["Action", "Fantasy", "Wuxia"],
+    "tags": ["Regression", "Murim", "Overpowered Protagonist", "Revenge"]
+  }
+}
