@@ -33,6 +33,7 @@
       --reader-size: 19px;
       --reader-lh: 1.75;
       --reader-width: 720px;
+      --comic-strip-width: 900px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,7 +55,7 @@
     }
     #readProgressBar {
       height: 100%; width: 100%; background: var(--accent);
-      transform-origin: left; transform: scaleX(0); transition: transform 0.1s linear;
+      transform-origin: left; transform: scaleX(0); transition: transform 0.12s linear;
     }
 
     /* Sticky Header with Auto-Hide Support */
@@ -100,6 +101,7 @@
     main { max-width: 1440px; margin: 0 auto; padding: 24px 24px 80px; }
     body.in-novel-reader main { padding-top: 72px; padding-bottom: 100px; }
     body.in-comic-reader main { padding: 0 0 80px; max-width: 100%; }
+    body.in-comic-paged main { padding: 0 !important; max-width: 100%; }
 
     .page-heading { margin-bottom: 20px; }
     .page-heading h1 { font-size: 28px; font-weight: 500; letter-spacing: -0.025em; line-height: 32px; }
@@ -269,12 +271,60 @@
     }
     .novel-prose em { font-style: italic; }
 
-    /* Comic Pages */
+    /* Comic Reader: Mode 1 — Webtoon Continuous Strip */
     .comic-pages {
-      max-width: 900px; margin: 0 auto; background: #000;
-      user-select: none; -webkit-tap-highlight-color: transparent;
+      max-width: var(--comic-strip-width);
+      margin: 0 auto;
+      background: #000;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .comic-pages img { width: 100%; height: auto; }
+    .comic-pages img { width: 100%; height: auto; display: block; }
+
+    /* Comic Reader: Mode 2 — Manga / Book Page-by-Page Stage */
+    .paged-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .paged-stage.fit-width {
+      align-items: flex-start;
+    }
+    .paged-image {
+      display: block;
+      transition: opacity 0.12s ease;
+    }
+    .paged-image.loading {
+      opacity: 0.35;
+    }
+    .paged-stage.fit-height .paged-image {
+      max-height: 100dvh;
+      max-width: 100vw;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .paged-stage.fit-width .paged-image {
+      width: 100%;
+      max-width: 960px;
+      height: auto;
+    }
+    .tap-zone {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      z-index: 20;
+    }
+    .tap-left   { left: 0; width: 32%; cursor: w-resize; }
+    .tap-center { left: 32%; width: 36%; cursor: pointer; }
+    .tap-right  { right: 0; width: 32%; cursor: e-resize; }
 
     /* Fixed Floating Reader Bar with Auto-Hide */
     .floating-bar-wrap {
@@ -282,14 +332,49 @@
       bottom: calc(14px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      width: min(560px, calc(100% - 24px));
+      width: min(580px, calc(100% - 24px));
       z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
     body.in-reader.ui-hidden .floating-bar-wrap {
       transform: translate(-50%, calc(100% + 28px));
       opacity: 0;
       pointer-events: none;
+    }
+    .page-scrubber-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(22, 22, 22, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-strong);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .page-scrubber-bar span {
+      color: var(--ink-muted);
+      white-space: nowrap;
+      min-width: 56px;
+    }
+    .page-scrubber-bar input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+      background: var(--line-strong);
+    }
+    .scrubber-dir-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      border: 1px solid var(--line-strong);
+      padding: 1px 5px;
+      cursor: pointer;
     }
     .floating-bar {
       display: flex; align-items: center; gap: 4px;
@@ -305,17 +390,32 @@
     .fb-btn {
       height: 34px; min-width: 34px; padding: 0 8px;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 15px; color: var(--ink); transition: 0.12s;
+      font-size: 14px; color: var(--ink); transition: 0.12s;
     }
     .fb-btn:hover:not(:disabled) { color: var(--accent-text); background: var(--surface-sunken); }
     .fb-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fb-mode-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      border: 1px solid var(--line-strong);
+      height: 26px;
+      padding: 0 7px;
+      margin-right: 2px;
+    }
+    .fb-mode-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
     .fb-sep { width: 1px; height: 22px; background: var(--line); margin: 0 2px; }
 
     /* Reading Settings Popover */
     .settings-panel {
-      position: fixed; bottom: calc(64px + env(safe-area-inset-bottom));
+      position: fixed; bottom: calc(74px + env(safe-area-inset-bottom));
       left: 50%; transform: translateX(-50%);
-      width: min(380px, calc(100% - 32px));
+      width: min(390px, calc(100% - 32px));
       background: var(--surface); border: 1px solid var(--line-strong);
       padding: 18px; z-index: 60; display: none;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
@@ -324,8 +424,9 @@
     .sp-row-label { font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
     .sp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .sp-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .sp-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
     .sp-opt {
-      border: 1px solid var(--line); padding: 7px 4px; font-size: 12px; text-align: center;
+      border: 1px solid var(--line); padding: 7px 6px; font-size: 12px; text-align: center;
     }
     .sp-opt:hover { border-color: var(--ink); }
     .sp-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
@@ -335,7 +436,9 @@
     @media (max-width: 920px) {
       main { padding: 16px 14px 80px; }
       body.in-comic-reader main { padding: 0 0 60px !important; }
+      body.in-comic-paged main { padding: 0 !important; }
       body.in-comic-reader .comic-pages { max-width: 100% !important; width: 100%; }
+      body.in-comic-reader .paged-stage.fit-width .paged-image { max-width: 100%; }
       body.in-novel-reader main { padding: 68px 16px 90px; }
       .browse-layout { grid-template-columns: 1fr; }
       .filter-sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 20px; }
@@ -369,49 +472,8 @@
   <div class="status-msg">Loading library...</div>
 </main>
 
-<!-- Reading Settings Panel -->
-<div class="settings-panel" id="settingsPanel">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:15px">Reading Settings</strong>
-    <button class="text-link" onclick="toggleSettings(false)">Close</button>
-  </div>
-
-  <div>
-    <div class="sp-row-label"><span>Typeface</span></div>
-    <div class="sp-grid">
-      <button class="sp-opt" data-font="var(--font-reading)" style="font-family:var(--font-reading)" onclick="setReaderOpt('font', this.dataset.font)">Literata</button>
-      <button class="sp-opt" data-font="var(--font-nunito)" style="font-family:var(--font-nunito)" onclick="setReaderOpt('font', this.dataset.font)">Nunito</button>
-      <button class="sp-opt" data-font="var(--font-lora)" style="font-family:var(--font-lora)" onclick="setReaderOpt('font', this.dataset.font)">Lora</button>
-      <button class="sp-opt" data-font="var(--font-mono)" style="font-family:var(--font-mono)" onclick="setReaderOpt('font', this.dataset.font)">Mono</button>
-    </div>
-  </div>
-
-  <div>
-    <div class="sp-row-label"><span>Font Size</span><span id="sizeVal">19px</span></div>
-    <div style="display:flex;gap:8px">
-      <button class="btn" style="flex:1;justify-content:center" onclick="stepFontSize(-1)">A-</button>
-      <button class="btn" style="flex:1;justify-content:center" onclick="stepFontSize(1)">A+</button>
-    </div>
-  </div>
-
-  <div>
-    <div class="sp-row-label"><span>Line Spacing</span></div>
-    <div class="sp-grid cols-3">
-      <button class="sp-opt" data-lh="1.5" onclick="setReaderOpt('lh', this.dataset.lh)">Compact</button>
-      <button class="sp-opt" data-lh="1.75" onclick="setReaderOpt('lh', this.dataset.lh)">Normal</button>
-      <button class="sp-opt" data-lh="2.0" onclick="setReaderOpt('lh', this.dataset.lh)">Relaxed</button>
-    </div>
-  </div>
-
-  <div>
-    <div class="sp-row-label"><span>Text Width</span></div>
-    <div class="sp-grid cols-3">
-      <button class="sp-opt" data-width="640px" onclick="setReaderOpt('width', this.dataset.width)">Narrow</button>
-      <button class="sp-opt" data-width="760px" onclick="setReaderOpt('width', this.dataset.width)">Medium</button>
-      <button class="sp-opt" data-width="920px" onclick="setReaderOpt('width', this.dataset.width)">Wide</button>
-    </div>
-  </div>
-</div>
+<!-- Unified Reading Settings Panel (Novel or Comic) -->
+<div class="settings-panel" id="settingsPanel"></div>
 
 <script>
   let library = [];
@@ -421,6 +483,16 @@
   let currentChIndex = 0;
   let sortChDesc = true;
   let lastScrollY = 0;
+  let pendingStartAtEnd = false;
+
+  const comicState = {
+    pages: [],
+    pageIdx: 0,
+    mode: 'webtoon', // 'webtoon' | 'page'
+    dir: 'rtl',      // 'rtl' | 'ltr'
+    fit: 'height',   // 'height' | 'width'
+    stripWidth: '900px'
+  };
 
   const state = {
     type: 'all',
@@ -445,27 +517,157 @@
     r.setProperty('--reader-size', readerPrefs.size + 'px');
     r.setProperty('--reader-lh', readerPrefs.lh);
     r.setProperty('--reader-width', readerPrefs.width);
-    document.getElementById('sizeVal').textContent = readerPrefs.size + 'px';
-    document.querySelectorAll('.sp-opt[data-font]').forEach(b => b.classList.toggle('active', b.dataset.font === readerPrefs.font));
-    document.querySelectorAll('.sp-opt[data-lh]').forEach(b => b.classList.toggle('active', b.dataset.lh === String(readerPrefs.lh)));
-    document.querySelectorAll('.sp-opt[data-width]').forEach(b => b.classList.toggle('active', b.dataset.width === readerPrefs.width));
+    r.setProperty('--comic-strip-width', comicState.stripWidth);
   }
 
   function setReaderOpt(key, val) {
     readerPrefs[key] = val;
     localStorage.setItem('r_' + key, val);
     applyReaderPrefs();
+    renderSettingsPanel();
   }
 
   function stepFontSize(delta) {
     readerPrefs.size = Math.min(28, Math.max(14, readerPrefs.size + delta));
     localStorage.setItem('r_size', readerPrefs.size);
     applyReaderPrefs();
+    renderSettingsPanel();
+  }
+
+  function getComicPrefs(series) {
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(`comicPrefs:${series.id}`) || '{}');
+    } catch (_) {}
+    return {
+      mode: saved.mode || series.readerMode || 'webtoon',
+      dir: saved.dir || series.readingDirection || 'rtl',
+      fit: saved.fit || 'height',
+      stripWidth: saved.stripWidth || '900px'
+    };
+  }
+
+  function saveComicPrefs() {
+    if (!currentSeries) return;
+    localStorage.setItem(`comicPrefs:${currentSeries.id}`, JSON.stringify({
+      mode: comicState.mode,
+      dir: comicState.dir,
+      fit: comicState.fit,
+      stripWidth: comicState.stripWidth
+    }));
+  }
+
+  function setComicOpt(key, val) {
+    const prevMode = comicState.mode;
+    comicState[key] = val;
+    saveComicPrefs();
+    applyReaderPrefs();
+
+    if (key === 'mode' && prevMode !== val) {
+      renderComicBody();
+    } else if (comicState.mode === 'page') {
+      renderPagedPage(comicState.pageIdx, false);
+    }
+    renderSettingsPanel();
+  }
+
+  function renderSettingsPanel() {
+    const panel = document.getElementById('settingsPanel');
+    if (!currentSeries || currentSeries.type === 'novel') {
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:15px">Reading Settings</strong>
+          <button class="text-link" onclick="toggleSettings(false)">Close</button>
+        </div>
+
+        <div>
+          <div class="sp-row-label"><span>Typeface</span></div>
+          <div class="sp-grid">
+            <button class="sp-opt ${readerPrefs.font === 'var(--font-reading)' ? 'active' : ''}" style="font-family:var(--font-reading)" onclick="setReaderOpt('font', 'var(--font-reading)')">Literata</button>
+            <button class="sp-opt ${readerPrefs.font === 'var(--font-nunito)' ? 'active' : ''}" style="font-family:var(--font-nunito)" onclick="setReaderOpt('font', 'var(--font-nunito)')">Nunito</button>
+            <button class="sp-opt ${readerPrefs.font === 'var(--font-lora)' ? 'active' : ''}" style="font-family:var(--font-lora)" onclick="setReaderOpt('font', 'var(--font-lora)')">Lora</button>
+            <button class="sp-opt ${readerPrefs.font === 'var(--font-mono)' ? 'active' : ''}" style="font-family:var(--font-mono)" onclick="setReaderOpt('font', 'var(--font-mono)')">Mono</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sp-row-label"><span>Font Size</span><span>${readerPrefs.size}px</span></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" style="flex:1;justify-content:center" onclick="stepFontSize(-1)">A-</button>
+            <button class="btn" style="flex:1;justify-content:center" onclick="stepFontSize(1)">A+</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sp-row-label"><span>Line Spacing</span></div>
+          <div class="sp-grid cols-3">
+            <button class="sp-opt ${String(readerPrefs.lh) === '1.5' ? 'active' : ''}" onclick="setReaderOpt('lh', '1.5')">Compact</button>
+            <button class="sp-opt ${String(readerPrefs.lh) === '1.75' ? 'active' : ''}" onclick="setReaderOpt('lh', '1.75')">Normal</button>
+            <button class="sp-opt ${String(readerPrefs.lh) === '2.0' ? 'active' : ''}" onclick="setReaderOpt('lh', '2.0')">Relaxed</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sp-row-label"><span>Text Width</span></div>
+          <div class="sp-grid cols-3">
+            <button class="sp-opt ${readerPrefs.width === '640px' ? 'active' : ''}" onclick="setReaderOpt('width', '640px')">Narrow</button>
+            <button class="sp-opt ${readerPrefs.width === '760px' ? 'active' : ''}" onclick="setReaderOpt('width', '760px')">Medium</button>
+            <button class="sp-opt ${readerPrefs.width === '920px' ? 'active' : ''}" onclick="setReaderOpt('width', '920px')">Wide</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const isPaged = comicState.mode === 'page';
+    panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:15px">Comic Reader Settings</strong>
+        <button class="text-link" onclick="toggleSettings(false)">Close</button>
+      </div>
+
+      <div>
+        <div class="sp-row-label"><span>Reader Mode</span></div>
+        <div class="sp-grid cols-2">
+          <button class="sp-opt ${!isPaged ? 'active' : ''}" onclick="setComicOpt('mode', 'webtoon')">Webtoon (Scroll)</button>
+          <button class="sp-opt ${isPaged ? 'active' : ''}" onclick="setComicOpt('mode', 'page')">Manga / Book (Paged)</button>
+        </div>
+      </div>
+
+      ${isPaged ? `
+        <div>
+          <div class="sp-row-label"><span>Reading Direction</span></div>
+          <div class="sp-grid cols-2">
+            <button class="sp-opt ${comicState.dir === 'rtl' ? 'active' : ''}" onclick="setComicOpt('dir', 'rtl')">RTL (Manga ←)</button>
+            <button class="sp-opt ${comicState.dir === 'ltr' ? 'active' : ''}" onclick="setComicOpt('dir', 'ltr')">LTR (Book →)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sp-row-label"><span>Page Fit</span></div>
+          <div class="sp-grid cols-2">
+            <button class="sp-opt ${comicState.fit === 'height' ? 'active' : ''}" onclick="setComicOpt('fit', 'height')">Fit Height</button>
+            <button class="sp-opt ${comicState.fit === 'width' ? 'active' : ''}" onclick="setComicOpt('fit', 'width')">Fit Width</button>
+          </div>
+        </div>
+      ` : `
+        <div>
+          <div class="sp-row-label"><span>Desktop Strip Width</span></div>
+          <div class="sp-grid cols-3">
+            <button class="sp-opt ${comicState.stripWidth === '720px' ? 'active' : ''}" onclick="setComicOpt('stripWidth', '720px')">Compact</button>
+            <button class="sp-opt ${comicState.stripWidth === '900px' ? 'active' : ''}" onclick="setComicOpt('stripWidth', '900px')">Standard</button>
+            <button class="sp-opt ${comicState.stripWidth === '100%' ? 'active' : ''}" onclick="setComicOpt('stripWidth', '100%')">Full</button>
+          </div>
+        </div>
+      `}
+    `;
   }
 
   function toggleSettings(force) {
     const el = document.getElementById('settingsPanel');
-    el.classList.toggle('open', typeof force === 'boolean' ? force : !el.classList.contains('open'));
+    const willOpen = typeof force === 'boolean' ? force : !el.classList.contains('open');
+    if (willOpen) renderSettingsPanel();
+    el.classList.toggle('open', willOpen);
   }
 
   function toggleFullscreen() {
@@ -477,9 +679,12 @@
   }
 
   function setReaderMode(mode) {
-    document.body.classList.remove('in-reader', 'in-comic-reader', 'in-novel-reader', 'ui-hidden');
+    document.body.classList.remove('in-reader', 'in-comic-reader', 'in-comic-paged', 'in-novel-reader', 'ui-hidden');
     if (mode === 'comic') {
       document.body.classList.add('in-reader', 'in-comic-reader');
+      if (comicState.mode === 'page') {
+        document.body.classList.add('in-comic-paged');
+      }
     } else if (mode === 'novel') {
       document.body.classList.add('in-reader', 'in-novel-reader');
     }
@@ -493,7 +698,8 @@
   }
 
   // --- HASH ROUTER (Enables Back / Forward / Refresh) ---
-  function navigate(hash) {
+  function navigate(hash, opts = {}) {
+    pendingStartAtEnd = Boolean(opts.startAtEnd);
     if (window.location.hash === hash) {
       handleRoute();
     } else {
@@ -538,10 +744,12 @@
     if (route === 'read' && parts[1] && parts[2] !== undefined) {
       const id = decodeURIComponent(parts[1]);
       const chIdx = Number(parts[2]);
+      const startAtEnd = pendingStartAtEnd;
+      pendingStartAtEnd = false;
       document.getElementById('app').innerHTML = `<div class="status-msg">Loading chapter...</div>`;
       try {
         await ensureSeriesInfo(id);
-        await renderChapter(chIdx);
+        await renderChapter(chIdx, startAtEnd);
       } catch (err) {
         setReaderMode(null);
         document.getElementById('app').innerHTML = `<button class="btn" onclick="navigate('#all')">← Back to Browse</button><div class="status-msg"><p>${err.message}</p></div>`;
@@ -654,7 +862,7 @@
           <div>
             <div class="filter-group-title">Language</div>
             <div class="pill-row">
-              ${[['KR', 'Korean'], ['JP', 'Japanese'], ['CN', 'Chinese']].map(([code, label]) => `
+              ${[['KR', 'Korean'], ['JP', 'Japanese'], ['CN', 'Chinese'], ['EN', 'English']].map(([code, label]) => `
                 <button class="pill ${state.language.has(code) ? 'active' : ''}" onclick="toggleSet(state.language, '${code}')">${label}</button>
               `).join('')}
             </div>
@@ -726,6 +934,11 @@
     const list = chapters.map((ch, idx) => ({ ch, idx }));
     if (sortChDesc) list.reverse();
 
+    const cPrefs = currentSeries.type === 'comic' ? getComicPrefs(currentSeries) : null;
+    const modeLabel = cPrefs
+      ? (cPrefs.mode === 'page' ? `PAGED (${cPrefs.dir.toUpperCase()})` : 'WEBTOON')
+      : '';
+
     document.getElementById('app').innerHTML = `
       <button class="btn" onclick="navigate('#${state.type}')">← Back to Browse</button>
 
@@ -734,6 +947,7 @@
         <div class="detail-meta">
           <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
             <span class="pill active">${currentSeries.type.toUpperCase()}</span>
+            ${modeLabel ? `<span class="pill">${modeLabel}</span>` : ''}
             ${currentSeries.status ? `<span class="pill">${currentSeries.status}</span>` : ''}
             ${currentSeries.language ? `<span class="pill">${currentSeries.language}</span>` : ''}
             ${currentSeries.demographic ? `<span class="pill">${currentSeries.demographic}</span>` : ''}
@@ -769,7 +983,162 @@
     `;
   }
 
-  async function renderChapter(index) {
+  function renderComicBody() {
+    const chapters = currentInfo.chapters || [];
+    const ch = chapters[currentChIndex];
+    const encId = encodeURIComponent(currentSeries.id);
+    const isPaged = comicState.mode === 'page';
+
+    setReaderMode('comic');
+    applyReaderPrefs();
+
+    const scrubberHtml = isPaged && comicState.pages.length ? `
+      <div class="page-scrubber-bar">
+        <span id="pageCounter">1 / ${comicState.pages.length}</span>
+        <input id="pageScrubber" type="range" min="0" max="${Math.max(0, comicState.pages.length - 1)}" value="${comicState.pageIdx}"
+          style="direction:${comicState.dir}"
+          oninput="renderPagedPage(Number(this.value), false)" />
+        <button class="scrubber-dir-tag" title="Toggle RTL / LTR" onclick="setComicOpt('dir', comicState.dir === 'rtl' ? 'ltr' : 'rtl')">${comicState.dir.toUpperCase()}</button>
+      </div>` : '';
+
+    const floatingBar = `
+      <div class="floating-bar-wrap">
+        ${scrubberHtml}
+        <div class="floating-bar">
+          <div class="fb-title"><b>${ch.number}</b>${ch.title || 'Chapter ' + ch.number}</div>
+          <button class="fb-mode-pill" title="Switch Webtoon / Paged Mode" onclick="setComicOpt('mode', comicState.mode === 'page' ? 'webtoon' : 'page')">${isPaged ? 'Paged' : 'Scroll'}</button>
+          <button class="fb-btn" title="Back to Series" onclick="navigate('#series/${encId}')">☰</button>
+          <button class="fb-btn" title="Reader Settings" onclick="toggleSettings()">⚙</button>
+          <button class="fb-btn" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
+          <span class="fb-sep"></span>
+          <button class="fb-btn" title="Previous Chapter" ${currentChIndex === 0 ? 'disabled' : ''} onclick="navigate('#read/${encId}/${currentChIndex - 1}')">‹</button>
+          <button class="fb-btn" title="Next Chapter" ${currentChIndex === chapters.length - 1 ? 'disabled' : ''} onclick="navigate('#read/${encId}/${currentChIndex + 1}')">›</button>
+        </div>
+      </div>`;
+
+    if (!isPaged) {
+      const imgs = comicState.pages.map((src, i) => `<img src="${src}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" alt="Page ${i + 1}" />`).join('');
+      document.getElementById('app').innerHTML = `
+        <div class="comic-pages" id="chapterContent" onclick="toggleReaderUI(event)">${imgs || '<div class="status-msg">No pages found.</div>'}</div>
+        ${floatingBar}`;
+      document.getElementById('readProgressBar').style.transform = 'scaleX(0)';
+      return;
+    }
+
+    if (!comicState.pages.length) {
+      document.getElementById('app').innerHTML = `<div class="status-msg">No pages found.</div>${floatingBar}`;
+      return;
+    }
+
+    document.getElementById('app').innerHTML = `
+      <div class="paged-stage fit-${comicState.fit}" id="pagedStage">
+        <img id="pagedImg" class="paged-image" alt="Comic Page" />
+        <div class="tap-zone tap-left" onclick="handlePagedZone('left')"></div>
+        <div class="tap-zone tap-center" onclick="toggleReaderUI()"></div>
+        <div class="tap-zone tap-right" onclick="handlePagedZone('right')"></div>
+      </div>
+      ${floatingBar}`;
+
+    bindPagedTouchSwipe();
+    renderPagedPage(comicState.pageIdx, false);
+  }
+
+  function renderPagedPage(idx, autoHideHud = true) {
+    if (!comicState.pages.length) return;
+    const total = comicState.pages.length;
+    comicState.pageIdx = Math.max(0, Math.min(idx, total - 1));
+
+    const ch = currentInfo.chapters[currentChIndex];
+    localStorage.setItem(`lastPage:${currentSeries.id}:${ch.number}`, String(comicState.pageIdx));
+
+    const stage = document.getElementById('pagedStage');
+    const img = document.getElementById('pagedImg');
+    if (stage) stage.className = `paged-stage fit-${comicState.fit}`;
+
+    if (img) {
+      img.classList.add('loading');
+      img.onload = () => img.classList.remove('loading');
+      img.onerror = () => img.classList.remove('loading');
+      img.src = comicState.pages[comicState.pageIdx];
+    }
+
+    const counter = document.getElementById('pageCounter');
+    if (counter) counter.textContent = `${comicState.pageIdx + 1} / ${total}`;
+
+    const scrubber = document.getElementById('pageScrubber');
+    if (scrubber) {
+      scrubber.value = comicState.pageIdx;
+      scrubber.style.direction = comicState.dir;
+    }
+
+    const pct = total > 0 ? (comicState.pageIdx + 1) / total : 0;
+    document.getElementById('readProgressBar').style.transform = `scaleX(${pct})`;
+    window.scrollTo(0, 0);
+
+    if (autoHideHud) {
+      toggleSettings(false);
+      document.body.classList.add('ui-hidden');
+    }
+
+    // Preload next 2 pages and previous 1 page for instant turns
+    [comicState.pageIdx + 1, comicState.pageIdx + 2, comicState.pageIdx - 1].forEach(pIdx => {
+      if (comicState.pages[pIdx]) {
+        const pre = new Image();
+        pre.src = comicState.pages[pIdx];
+      }
+    });
+  }
+
+  function stepComicPage(delta) {
+    const chapters = currentInfo.chapters || [];
+    const encId = encodeURIComponent(currentSeries.id);
+    const target = comicState.pageIdx + delta;
+
+    if (target >= 0 && target < comicState.pages.length) {
+      renderPagedPage(target, true);
+    } else if (target >= comicState.pages.length && currentChIndex < chapters.length - 1) {
+      // Clear saved page on next chapter so it starts at Page 1
+      const nextCh = chapters[currentChIndex + 1];
+      localStorage.removeItem(`lastPage:${currentSeries.id}:${nextCh.number}`);
+      navigate(`#read/${encId}/${currentChIndex + 1}`);
+    } else if (target < 0 && currentChIndex > 0) {
+      navigate(`#read/${encId}/${currentChIndex - 1}`, { startAtEnd: true });
+    } else {
+      // At very start or very end of series: reveal HUD so user sees Back/Series controls
+      document.body.classList.remove('ui-hidden');
+    }
+  }
+
+  function handlePagedZone(side) {
+    const isNext = (comicState.dir === 'rtl' && side === 'left') ||
+                   (comicState.dir === 'ltr' && side === 'right');
+    stepComicPage(isNext ? 1 : -1);
+  }
+
+  function bindPagedTouchSwipe() {
+    const stage = document.getElementById('pagedStage');
+    if (!stage) return;
+    let startX = 0;
+    let startY = 0;
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        // Swipe left (dx < 0) advances in LTR, goes back in RTL; swipe right (dx > 0) advances in RTL
+        const isNext = (comicState.dir === 'ltr' && dx < 0) ||
+                       (comicState.dir === 'rtl' && dx > 0);
+        stepComicPage(isNext ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+
+  async function renderChapter(index, startAtEnd = false) {
     const chapters = currentInfo.chapters || [];
     if (index < 0 || index >= chapters.length) return;
     currentChIndex = index;
@@ -777,34 +1146,45 @@
 
     localStorage.setItem(`lastRead:${currentSeries.id}`, ch.number);
     localStorage.setItem(`read:${currentSeries.id}:${ch.number}`, '1');
-    setReaderMode(currentSeries.type);
     document.getElementById('readProgressWrap').style.display = 'block';
     document.title = `Ch. ${ch.number} — ${currentSeries.title}`;
     window.scrollTo(0, 0);
     lastScrollY = 0;
 
     const encId = encodeURIComponent(currentSeries.id);
+
+    if (currentSeries.type === 'comic') {
+      const prefs = getComicPrefs(currentSeries);
+      const base = (ch.baseUrl || currentSeries.repoUrl).replace(/\/$/, '');
+      const pageUrls = (ch.pages || []).map(p => `${base}/${p}`);
+      const savedPage = Number(localStorage.getItem(`lastPage:${currentSeries.id}:${ch.number}`) || 0);
+      const initialPage = startAtEnd
+        ? Math.max(0, pageUrls.length - 1)
+        : Math.min(savedPage, Math.max(0, pageUrls.length - 1));
+
+      Object.assign(comicState, {
+        pages: pageUrls,
+        pageIdx: initialPage,
+        ...prefs
+      });
+
+      renderComicBody();
+      return;
+    }
+
+    setReaderMode('novel');
     const floatingBar = `
       <div class="floating-bar-wrap">
         <div class="floating-bar">
           <div class="fb-title"><b>${ch.number}</b>${ch.title || 'Chapter ' + ch.number}</div>
           <button class="fb-btn" title="Back to Series" onclick="navigate('#series/${encId}')">☰</button>
-          ${currentSeries.type === 'novel' ? `<button class="fb-btn" title="Reading Settings" onclick="toggleSettings()">Aa</button>` : ''}
+          <button class="fb-btn" title="Reading Settings" onclick="toggleSettings()">Aa</button>
           <button class="fb-btn" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
           <span class="fb-sep"></span>
           <button class="fb-btn" title="Previous Chapter (←)" ${index === 0 ? 'disabled' : ''} onclick="navigate('#read/${encId}/${index - 1}')">‹</button>
           <button class="fb-btn" title="Next Chapter (→)" ${index === chapters.length - 1 ? 'disabled' : ''} onclick="navigate('#read/${encId}/${index + 1}')">›</button>
         </div>
       </div>`;
-
-    if (currentSeries.type === 'comic') {
-      const base = (ch.baseUrl || currentSeries.repoUrl).replace(/\/$/, '');
-      const imgs = (ch.pages || []).map(p => `<img src="${base}/${p}" loading="lazy" alt="Page" />`).join('');
-      document.getElementById('app').innerHTML = `
-        <div class="comic-pages" id="chapterContent" onclick="toggleReaderUI(event)">${imgs || '<div class="status-msg">No pages found.</div>'}</div>
-        ${floatingBar}`;
-      return;
-    }
 
     try {
       const base = currentSeries.repoUrl.replace(/\/$/, '');
@@ -831,10 +1211,13 @@
     }
   }
 
-  // Auto-Hide Header/Footer on Scroll + Progress Bar
+  // Auto-Hide Header/Footer on Scroll + Progress Bar (Novel & Webtoon Scroll Mode)
   window.addEventListener('scroll', () => {
+    if (!document.body.classList.contains('in-reader')) return;
+    if (document.body.classList.contains('in-comic-paged')) return;
+
     const el = document.getElementById('chapterContent');
-    if (!el || !document.body.classList.contains('in-reader')) return;
+    if (!el) return;
 
     const currentY = window.scrollY;
     const rect = el.getBoundingClientRect();
@@ -843,7 +1226,6 @@
     const pct = scrollable > 0 ? Math.min(1, Math.max(0, currentY / scrollable)) : 0;
     document.getElementById('readProgressBar').style.transform = `scaleX(${pct})`;
 
-    // Hide bars when scrolling down; show when scrolling up or at bottom/top
     const delta = currentY - lastScrollY;
     const atBottom = (window.innerHeight + currentY) >= (document.documentElement.scrollHeight - 40);
 
@@ -858,9 +1240,22 @@
     lastScrollY = currentY;
   }, { passive: true });
 
-  // Keyboard Arrow Navigation
+  // Keyboard Arrow Navigation (Page-by-page in Paged Comic Mode; Chapter-by-chapter otherwise)
   window.addEventListener('keydown', (e) => {
     if (!currentInfo || !document.body.classList.contains('in-reader')) return;
+    if (e.target.closest('input, select, textarea')) return;
+
+    if (currentSeries?.type === 'comic' && comicState.mode === 'page') {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handlePagedZone('left');
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handlePagedZone('right');
+      }
+      return;
+    }
+
     const encId = encodeURIComponent(currentSeries.id);
     if (e.key === 'ArrowLeft' && currentChIndex > 0) navigate(`#read/${encId}/${currentChIndex - 1}`);
     if (e.key === 'ArrowRight' && currentChIndex < currentInfo.chapters.length - 1) navigate(`#read/${encId}/${currentChIndex + 1}`);
