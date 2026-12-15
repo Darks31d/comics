@@ -22,19 +22,26 @@
   },
   "comic-m-001": {
     "title": "Absolute Regression",
-    "description": "After losing everything, a martial artist returns to the past with his memories intact to rewrite his fate in the Murim world.",
+    "description": "In a world where time is irreversible,\none relentless swordsman\nmasters the power to rewind\n\"Please send me back to the past.\" If he cannot not kill that person in this era, he just needs to go back to the past. The man used the \"Great Regression Technique\" to cross time, going back to the past he desired so much. The \"Unrivaled Swordsman\" who had lost everything, his family, friends, and life. This is his first step to taking his revenge.",
     "status": "Ongoing",
-    "demographic": "Seinen",
+    "language": "KR",
     "genres": [
+      "Manhwa",
       "Action",
+      "Adventure",
       "Fantasy",
-      "Wuxia"
+      "Martial Arts"
     ],
     "tags": [
-      "Regression",
       "Murim",
+      "Regression",
+      "Time Travel",
+      "Strategy",
+      "Politics",
       "Overpowered Protagonist",
-      "Revenge"
+      "Webtoon",
+      "Full Color",
+      "Web Novel Adaptation"
     ],
     "cover": "./covers/comic-m-001.avif"
   },
