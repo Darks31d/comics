@@ -298,5 +298,34 @@
       "Light Novel Adaptation"
     ],
     "cover": "./covers/comic-m-009.avif"
+  },
+  "comic-m-010": {
+    "title": "Reborn As The Heavenly Demon",
+    "description": "Hajin Cheon, the aging Alliance Lord of the Grand Martial Alliance, dies of a mysterious ailment and wakes up in the body of Ridan Byeok, the heir of a clan of swordsmen. Ridan is a known wastrel, the opposite of the stern Hajin. Hajin sets out to right the wrongs of his predecessor and uncover the truth behind his own death. Despite the title, the main character is not a literal Heavenly Demon. Readers note that he was the strongest under the heavens in his past life, and that is where the title comes from.",
+    "status": "Ongoing",
+    "language": "KR",
+    "demographic": "Seinen",
+    "genres": [
+      "Manhwa",
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Martial Arts",
+      "Drama",
+      "Historical",
+      "Supernatural"
+    ],
+    "tags": [
+      "Murim",
+      "Reincarnation",
+      "Transmigration",
+      "Overpowered Protagonist",
+      "Politics",
+      "Revenge",
+      "Webtoon",
+      "Full Color",
+      "Light Novel Adaptation"
+    ],
+    "cover": "./covers/comic-m-010.avif"
   }
 }
