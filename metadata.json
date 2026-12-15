@@ -198,5 +198,31 @@
       "Light Novel Adaptation"
     ],
     "cover": "https://darks31d.github.io/m-005/cover.avif"
+  },
+  "comic-m-006": {
+    "title": "From Leveling Up the Hero to Leveling Up a Nation",
+    "description": "Aega is an adventurer whose special training skills helped the hero's party grow strong. Once the party has outgrown the need for his training skills, he gets sacked. Instead of cash severance, he is granted dominion over the territory of Tokumo. The land seems like a consolation prize, but his new domain may hide a shocking secret. Aega starts using his training skills on the territory itself to grow it into a thriving nation.",
+    "status": "Ongoing",
+    "language": "JP",
+    "demographic": "Shounen",
+    "genres": [
+      "Manga",
+      "Fantasy",
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Kingdom Building",
+      "Territory Management",
+      "Training Skill",
+      "Exiled Protagonist",
+      "Party Expulsion",
+      "Nation Building",
+      "Overpowered Protagonist",
+      "Light Novel Adaptation"
+    ],
+    "cover": "./covers/comic-m-006.avif"
   }
 }
