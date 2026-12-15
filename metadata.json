@@ -169,5 +169,34 @@
       "Light Novel Adaptation"
     ],
     "cover": "./covers/comic-m-004.avif"
+  },
+  "comic-m-005": {
+    "title": "Failure Frame - I Became the Strongest and Annihilated Everything With Low-Level Spells",
+    "description": "Touka is a student who always faded into the background at school. When he is summoned to another world with his classmates, they all receive top-rank skills except him. He is judged a failure and cast into ancient ruins by the goddess Vicius. His low-rank status-effect skills turn out to be far more dangerous than anyone expected. He survives, grows stronger, builds a band of allies, and plots revenge against the goddess who discarded him.",
+    "status": "Ongoing",
+    "language": "JP",
+    "demographic": "Seinen",
+    "genres": [
+      "Manga",
+      "Fantasy",
+      "Action",
+      "Adventure",
+      "Isekai",
+      "Drama",
+      "Dark Fantasy"
+    ],
+    "tags": [
+      "Revenge",
+      "Isekai",
+      "Summoned Hero",
+      "Overpowered Protagonist",
+      "Betrayal",
+      "Status Effects",
+      "Underdog Protagonist",
+      "Classmates",
+      "Anime Adaptation",
+      "Light Novel Adaptation"
+    ],
+    "cover": "https://darks31d.github.io/m-005/cover.avif"
   }
 }
