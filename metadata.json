@@ -142,5 +142,32 @@
       "Adult Protagonist"
     ],
     "cover": "https://darks31d.github.io/m-003/cover.avif"
+  },
+  "comic-m-004": {
+    "title": "Chronicles of an Aristocrat Reborn in Another World",
+    "description": "Kazuya Shiina is a young man who is stabbed while trying to protect a friend. He is reincarnated in another world as the son of a lord in the Esfort Kingdom. He takes the name Cain and comes with powerful magic, and the gods who sent him are far from restrained. Cain sets out on a comedic fantasy adventure, using his overpowered abilities and the gods' favor to enjoy his second life, with plenty of chaos along the way.",
+    "status": "Ongoing",
+    "language": "JP",
+    "demographic": "Shounen",
+    "genres": [
+      "Manga",
+      "Fantasy",
+      "Isekai",
+      "Action",
+      "Comedy",
+      "Adventure",
+      "Romance"
+    ],
+    "tags": [
+      "Reincarnation",
+      "Isekai",
+      "Nobility",
+      "Overpowered Protagonist",
+      "Magic",
+      "Gods",
+      "Anime Adaptation",
+      "Light Novel Adaptation"
+    ],
+    "cover": "./covers/comic-m-004.avif"
   }
 }
