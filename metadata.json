@@ -88,5 +88,32 @@
       "Comedy"
     ],
     "cover": "https://darks31d.github.io/n-001/trash-of-the-count-s-family/cover.avif"
+  },
+  "comic-m-002": {
+    "title": "A Cave King's Road to Paradise",
+    "description": "Prince Heale is born with the \"Cave King\" crest, a power everyone considers worthless. His family treats him as a disgrace and exiles him to a barren, deserted island. Alone and desperate, he picks up a pickaxe and discovers that Cave King makes mining and building inside caves as easy as breathing. He befriends slimes, takes in goblins who wash ashore, and uncovers rare minerals and ancient ruins. Together they set out to turn the island into their own paradise.",
+    "status": "Ongoing",
+    "language": "JP",
+    "demographic": "Shounen",
+    "genres": [
+      "Manga",
+      "Fantasy",
+      "Action",
+      "Adventure",
+      "Slice of Life",
+      "Romance"
+    ],
+    "tags": [
+      "Kingdom Building",
+      "Island Survival",
+      "Mining",
+      "Monster Taming",
+      "Goblins",
+      "Slimes",
+      "Exile",
+      "Underdog Protagonist",
+      "Farming"
+    ],
+    "cover": "https://darks31d.github.io/m-002/cover.avif"
   }
 }
