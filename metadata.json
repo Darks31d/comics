@@ -224,5 +224,30 @@
       "Light Novel Adaptation"
     ],
     "cover": "./covers/comic-m-006.avif"
+  },
+  "comic-m-007": {
+    "title": "Fushi no Kami - Rebuilding Civilization Starts With a Village",
+    "description": "Ash is a boy who has memories of a previous, more bountiful life in a world where past civilizations have faded into legend and the only evidence they existed is books. Living in a poor, sleepy farming village, he sets out to improve life for everyone around him, starting with literacy and practical knowledge. His ideas, from farming improvements to medicine, begin to change the village, then the wider kingdom. Rebuilding civilization doesn't come without its fair share of difficulty.",
+    "status": "Ongoing",
+    "language": "JP",
+    "genres": [
+      "Manga",
+      "Fantasy",
+      "Adventure",
+      "Isekai",
+      "Slice of Life",
+      "Romance"
+    ],
+    "tags": [
+      "Civilization Building",
+      "Village Life",
+      "Reincarnation",
+      "Knowledge Cheat",
+      "Farming",
+      "Medicine",
+      "Worldbuilding",
+      "Light Novel Adaptation"
+    ],
+    "cover": "https://darks31d.github.io/m-007/cover.avif"
   }
 }
