@@ -275,5 +275,28 @@
       "Light Novel Adaptation"
     ],
     "cover": "https://darks31d.github.io/m-008/cover.avif"
+  },
+  "comic-m-009": {
+    "title": "Noble Reincarnation",
+    "description": "A man is reincarnated into a noble family, and in this case a prince of an empire. One review describes him as the 13th prince with top-tier water magic, whose other stats grow according to the ability of his followers. From a young age he uses his intelligence and his power to solve problems around the kingdom. The story is about a reincarnated noble who is overpowered but rarely fights, and it leans on politics and building up his people. I wrote the synopsis from the sources' descriptions, since the official blurb wasn't in the results. Check it against the publisher's page if you want exact wording.",
+    "status": "Ongoing",
+    "language": "JP",
+    "genres": [
+      "Manga",
+      "Fantasy",
+      "Adventure",
+      "Isekai",
+      "Action"
+    ],
+    "tags": [
+      "Reincarnation",
+      "Nobility",
+      "Royalty",
+      "Politics",
+      "Overpowered Protagonist",
+      "Magic",
+      "Light Novel Adaptation"
+    ],
+    "cover": "./covers/comic-m-009.avif"
   }
 }
